@@ -49,7 +49,7 @@
   /* ---------------------------------------------------------------- news */
   function newsItemHtml(item) {
     var badge = item.featured
-      ? '<span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">원장 보도</span>'
+      ? '<span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">해아림 보도</span>'
       : '';
 
     return '' +

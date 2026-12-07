@@ -118,7 +118,7 @@ def fmt_date(value: str) -> str:
 def item_html(item: dict) -> str:
     badge = (
         '<span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 '
-        'text-[10px] font-extrabold tracking-tight">원장 보도</span>'
+        'text-[10px] font-extrabold tracking-tight">해아림 보도</span>'
     ) if item["featured"] else ""
 
     return (
@@ -155,7 +155,7 @@ def empty_html() -> str:
 
 
 def home_order(items: list[dict], limit: int) -> list[dict]:
-    """최신순 그대로 앞에서 limit건. (같은 날짜면 원장 보도가 먼저)"""
+    """최신순 그대로 앞에서 limit건. (같은 날짜면 해아림 보도가 먼저)"""
     return items[:limit]
 
 
