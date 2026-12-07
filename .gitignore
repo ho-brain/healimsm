@@ -30,3 +30,7 @@ hugo_stats.json
 **/assets/jsconfig.json
 pagefind/
 static/pagefind/
+
+# Python cache (build tools)
+tools/__pycache__/
+__pycache__/

@@ -1,85 +1,97 @@
-# 해아림한의원 부산서면점 웹사이트 (web-a)
+# 해아림한의원 부산서면점 웹사이트
 
-자율신경·뇌신경·심리·소아청소년 클리닉 **해아림한의원 부산서면점** 공식 웹사이트입니다.
+자율신경·뇌신경·심리·소아청소년 클리닉 **해아림한의원 부산서면점**의 공식 웹사이트입니다.
+프레임워크 없이 동작하는 순수 정적 사이트(HTML/CSS)이며, 어떤 정적 호스팅(GitHub Pages, Cloudflare Pages, Vercel, Netlify)에도 그대로 올릴 수 있습니다.
 
----
+- 운영 주소: <https://healimsm.com>
+- 상호: **해아림한의원 부산서면점**
+- 대표원장: 맹아름
+- 주소: 부산시 부산진구 서면로 51 대성빌딩 9층
+- 대표전화: 051-807-1075
 
-## 🏥 지점 정보
+## 진료시간
 
-- **상호명**: 해아림한의원 부산서면점
-- **대표원장**: 맹아름
-- **주소**: 부산시 진구 서면로51, 대성빌딩9층
-- **대표전화**: `051-807-1075`
-- **진료시간**
-  | 구분 | 월·화·금 | 수요일(야간) | 토요일 | 목·일·공휴일 |
-  |---|---|---|---|---|
-  | 오전 | 10:00~13:00 | 10:00~13:00 | 10:00~16:00 | 휴진 |
-  | 오후 | 14:00~19:00 | 14:00~21:00 | ~16:00 마감 | 휴진 |
-  | 점심 | 13:00~14:00 | 13:00~14:00 | 점심시간 없이 진료 | - |
+| 구분 | 진료시간 | 비고 |
+|---|---|---|
+| 월·화·금 | 10:00~19:00 | 점심 13:00~14:00 |
+| 수요일 | 10:00~21:00 | 야간진료, 점심 13:00~14:00 |
+| 토요일 | 10:00~16:00 | 점심시간 없이 진료 |
+| 공휴일 | 10:00~14:00 | 점심시간 없이 진료 |
+| 목·일요일 | 휴진 | 정기 휴진 |
 
----
+성탄절(12월 25일)과 신정(1월 1일)은 휴진합니다. 진료시간은 사이트 전체(홈 진료시간표, 푸터, 공지사항, `MedicalClinic` 구조화 데이터)에서 동일하게 유지합니다.
 
-## 📚 프로젝트 공식 문서 (Documentation)
+## 페이지 구성
 
-- 📖 **[제작 매뉴얼 (Development Manual)](doc/manual.md)** : 시스템 설계, 기술 스택, 디자인 시스템, 섹션별 컴포넌트 명세 및 유지보수 가이드
-- 🛠️ **[문제 보고서 및 트러블슈팅 일지 (Issue Report)](doc/issue_report.md)** : 개발 과정에서 해결된 이슈 내역, 세부 트러블슈팅 분석 및 품질 점검 체크리스트
-
----
-
-## 🚀 빠른 시작
-
-### 로컬 서버 실행
-
-```bash
-# Python 내장 웹 서버 실행 (포트 3000)
-python -m http.server 3000
-
-# 또는 npx serve 사용
-npx serve .
+```
+/                       홈 — 히어로, 대표원장 인사·약력, 9대 중점 진료, 6단계 초진·6대 검사,
+                        칼럼·도서·공지 미리보기, 진료시간·오시는 길, FAQ
+/clinic/                9대 중점 특화 진료 상세 (원인·기전·진료 방향)
+/column/                칼럼 목록
+/column/tic-adhd.html            틱장애·ADHD
+/column/panic-insomnia.html      공황장애·불안·불면증
+/column/autonomic-dizziness.html 자율신경실조증·어지럼·두통
+/notice/                공지사항 게시판
+/notice/christmas-schedule.html  12/25 성탄절·1/1 신정 휴진
+/notice/first-visit.html         초진 90~120분 사전예약 안내
+/notice/night-clinic.html        수요일 야간진료 안내
+/notice/parking.html             주차 안내
+/404.html
+/sitemap.xml  /robots.txt
+/assets/style.css  /assets/main.js  /assets/img/*  /assets/favicon.svg
 ```
 
-브라우저에서 [http://localhost:3000](http://localhost:3000)으로 접속하여 확인하실 수 있습니다.
+## 빌드와 검증
 
----
-
-## 📁 주요 파일 및 폴더 구조
-
-- `index.html` : 메인 홈페이지 프로덕션 파일
-- `ai_studio_code (10).html` : 원본 소스 HTML 파일 (항상 `index.html`과 100% 동기화)
-- `doc/` : 프로젝트 공식 기술 문서
-  - `manual.md` : 웹사이트 제작 매뉴얼
-  - `issue_report.md` : 문제 보고서 및 트러블슈팅 일지
-- `assets/` : 고화질 이미지 리소스
-  - `director_yu.png` : 대표원장 맹아름 프로필 인물 사진
-  - `hero_bg.png` : 메인 첫 화면 수묵화 배경 이미지
-- `.gitignore` : Git 제외 설정 파일
-- `README.md` : 프로젝트 소개 및 진입점 문서
-
----
-
-## 🌟 주요 구현 기능
-
-1. **메인 히어로 배너**: 품격 있는 전통 수묵화 배경 & 딥 청록/뮤트 옐로우 CTA 버튼
-2. **대표원장 인사말 & 프로필**: 맹아름 대표원장 인물 사진, 인사말 및 전문 약력·치료철학
-3. **9대 중점 특화 진료 과목**: 질환별 상세 인포그래픽 모달
-4. **6단계 정밀 진단·검사 시스템**: 내원에서 검사·진단까지 체계적인 프로세스 안내
-5. **네이버 실시간 예약 & 카카오톡 상담 연동**: 원클릭 간편 예약 시스템
-6. **우측 고정 플로팅 퀵 사이드바**: 네이버예약, 카톡, 유튜브, 인스타, 블로그, 카페 바로가기
-7. **모바일 최적화 반응형 레이아웃**: 하단 플로팅 퀵 바 & 터치 즉시 통화 연결 (`051-807-1075`)
-
----
-
-## 🛠 사용 기술
-
-- HTML5 / Vanilla JavaScript
-- Tailwind CSS
-- Pretendard Font
-- Lucide Icons
-
----
-
-## 📤 GitHub 배포 (Push) 방법
+페이지는 `tools/build_site.py`가 `tools/content.py`의 원고를 읽어 생성합니다.
+헤더·푸터·스키마가 모든 페이지에서 같아야 하므로, **HTML을 직접 고치기보다 원고를 고친 뒤 다시 빌드**하세요.
 
 ```bash
-git push -u origin main
+python3 tools/build_site.py     # 페이지·사이트맵·robots 생성
+python3 tools/validate_site.py  # HTML 구조, 내부 링크/앵커, JSON-LD, 진료시간 일관성 검사
 ```
+
+`validate_site.py`는 다음을 확인합니다.
+
+- 모든 페이지의 태그 구조, `h1` 1개, `title`·`description`·`canonical`·`og:image`·JSON-LD 존재
+- 내부 링크와 `#앵커` 대상 파일 존재 여부, 중복 `id`
+- JSON-LD 문법, `sitemap.xml`의 모든 URL에 대응하는 파일 존재
+- `공휴일` 표기가 `10:00~14:00`과 어긋나는 곳이 없는지
+- `opacity:0`, `width:1px`, `height:1px` 같은 숨김 링크 패턴이 없는지
+
+## 원고 수정
+
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 기본 정보(전화·주소·예약 링크), 진료시간 | `tools/content.py` → `SITE`, `HOURS` |
+| 9대 중점 진료 | `tools/content.py` → `SPECIALTIES` |
+| 칼럼 본문 | `tools/content.py` → `ARTICLES` |
+| 공지사항 | `tools/content.py` → `NOTICES` |
+| FAQ (홈 + `FAQPage` 스키마) | `tools/content.py` → `FAQS` |
+| 대표원장 약력 | `tools/content.py` → `CREDENTIALS` |
+| 도서 | `tools/content.py` → `BOOKS` |
+| 색·타이포·레이아웃 | `assets/style.css` |
+
+## SEO / 구조화 데이터
+
+- 모든 페이지: `MedicalClinic`, `WebPage`/`CollectionPage`, `BreadcrumbList`
+- 홈: `Physician`(맹아름), `WebSite`, `FAQPage`(화면의 FAQ와 동일 문장)
+- 칼럼: `Article`(작성자 맹아름, 발행일, 대표 이미지)
+- OG/Twitter 카드: 페이지별 1200×630 이미지(`assets/img/og-*.jpg`)
+- `sitemap.xml`에 11개 URL과 `lastmod`, `robots.txt`에 사이트맵 주소
+- 푸터는 눈에 보이는 권역 안내·상호·진료시간 정보만 둡니다. 숨김 링크나 1px 텍스트는 사용하지 않습니다.
+
+> Hugo의 `enableGitInfo`에 해당하는 기능은 이 저장소에 없습니다(순수 정적 HTML).
+> `sitemap.xml`의 `lastmod`는 `tools/content.py`의 발행일과 빌드 기준일로 생성됩니다.
+
+## 로컬 확인
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 배포
+
+저장소 루트가 그대로 웹 루트입니다. 정적 호스팅의 빌드 명령 없이(또는 `python3 tools/build_site.py` 실행 후) 배포하면 됩니다.
+`/column/`, `/clinic/`, `/notice/`는 각 폴더의 `index.html`로 연결됩니다.
