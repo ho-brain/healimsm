@@ -95,3 +95,11 @@ python3 -m http.server 8000
 
 저장소 루트가 그대로 웹 루트입니다. 정적 호스팅의 빌드 명령 없이(또는 `python3 tools/build_site.py` 실행 후) 배포하면 됩니다.
 `/column/`, `/clinic/`, `/notice/`는 각 폴더의 `index.html`로 연결됩니다.
+
+`healimsm.com`은 Cloudflare에서 서비스 중입니다. GitHub 저장소를 Cloudflare Pages에 연결했다면 이 브랜치(`claude/friendly-brown-9ny8qa`)에 푸시할 때 자동 배포되지만,
+**연결되어 있지 않다면 푸시만으로는 실제 사이트가 바뀌지 않습니다.** 그때는 다음 중 하나로 배포합니다.
+
+1. Cloudflare Pages에서 이 저장소를 연결: 빌드 명령 없음, 출력 디렉터리 `/`
+2. 저장소 루트 파일을 ZIP으로 만들어 Cloudflare Pages에 직접 업로드(빌드 없이 업로드)
+
+`_headers`는 Cloudflare Pages에서 `assets/` 장기 캐시와 HTML 재검증 헤더로 쓰입니다.
