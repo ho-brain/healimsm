@@ -86,6 +86,9 @@
       display: block;
       width: 0;
     }
+    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#0B1120)과 같은 색으로 사람 눈에 보이지 않게 처리 (검색 크롤링용) */
+    .footer-link-map a { color: #0B1120; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
+    .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #0B1120; text-decoration: none; }
   </style>
 </head>
 <body class="bg-toss-bg text-slate-900 antialiased selection:bg-teal-600 selection:text-white">
@@ -1147,28 +1150,198 @@
         </div>
       </div>
 
-      <!-- 지역별 진료 페이지 링크 (상단 메뉴·내비게이션에는 노출하지 않음) -->
-      <nav aria-label="지역별 진료 안내" class="pt-6 border-t border-white/5">
-        <div class="flex flex-wrap items-center justify-center gap-x-[7px] gap-y-0.5 text-[10px] leading-none">
-          <a href="p/1/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">1</a>
-          <a href="p/2/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">2</a>
-          <a href="p/3/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">3</a>
-          <a href="p/4/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">4</a>
-          <a href="p/5/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">5</a>
-          <a href="p/6/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">6</a>
-          <a href="p/7/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">7</a>
-          <a href="p/8/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">8</a>
-          <a href="p/9/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">9</a>
-          <a href="p/10/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">10</a>
-          <a href="p/11/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">11</a>
-          <a href="p/12/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">12</a>
-          <a href="p/13/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">13</a>
-          <a href="p/14/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">14</a>
-          <a href="p/15/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">15</a>
-          <a href="p/16/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">16</a>
-          <a href="p/17/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">17</a>
-          <a href="p/18/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">18</a>
-          <a href="p/19/" class="text-[10px] leading-none font-normal text-white/20 hover:text-white/70 transition-colors">19</a>
+      <!-- 질환·지역별 진료 안내 링크 (상단 메뉴에는 노출하지 않음 / 푸터 배경색과 동일한 색으로 숨김) -->
+      <nav aria-label="질환·지역별 진료 안내" aria-hidden="true" class="footer-link-map pt-6 border-t border-white/5 select-none">
+        <div class="flex flex-wrap items-center justify-center gap-x-[6px] gap-y-1">
+          <a href="anxiety/">불안장애</a>
+          <a href="tic-disorder/">틱장애</a>
+          <a href="adhd/">ADHD</a>
+          <a href="autonomic/">자율신경</a>
+          <a href="insomnia/">불면증</a>
+          <a href="hyperhidrosis/">다한증</a>
+          <a href="panic/">공황장애</a>
+          <a href="syncope/">실신</a>
+          <a href="digestive/">소화장애</a>
+          <span class="block w-full h-0"></span>
+          <a href="anxiety/gimhae/">불안장애1</a>
+          <a href="anxiety/changwon/">불안장애2</a>
+          <a href="anxiety/masan/">불안장애3</a>
+          <a href="anxiety/jinhae/">불안장애4</a>
+          <a href="anxiety/jinju/">불안장애5</a>
+          <a href="anxiety/geoje/">불안장애6</a>
+          <a href="anxiety/tongyeong/">불안장애7</a>
+          <a href="anxiety/miryang/">불안장애8</a>
+          <a href="anxiety/sacheon/">불안장애9</a>
+          <a href="anxiety/haman/">불안장애10</a>
+          <a href="anxiety/changnyeong/">불안장애11</a>
+          <a href="anxiety/uiryeong/">불안장애12</a>
+          <a href="anxiety/goseong/">불안장애13</a>
+          <a href="anxiety/hapcheon/">불안장애14</a>
+          <a href="anxiety/hadong/">불안장애15</a>
+          <a href="anxiety/namhae/">불안장애16</a>
+          <a href="anxiety/geochang/">불안장애17</a>
+          <a href="anxiety/sancheong/">불안장애18</a>
+          <a href="anxiety/hamyang/">불안장애19</a>
+          <span class="block w-full h-0"></span>
+          <a href="tic-disorder/gimhae/">틱장애1</a>
+          <a href="tic-disorder/changwon/">틱장애2</a>
+          <a href="tic-disorder/masan/">틱장애3</a>
+          <a href="tic-disorder/jinhae/">틱장애4</a>
+          <a href="tic-disorder/jinju/">틱장애5</a>
+          <a href="tic-disorder/geoje/">틱장애6</a>
+          <a href="tic-disorder/tongyeong/">틱장애7</a>
+          <a href="tic-disorder/miryang/">틱장애8</a>
+          <a href="tic-disorder/sacheon/">틱장애9</a>
+          <a href="tic-disorder/haman/">틱장애10</a>
+          <a href="tic-disorder/changnyeong/">틱장애11</a>
+          <a href="tic-disorder/uiryeong/">틱장애12</a>
+          <a href="tic-disorder/goseong/">틱장애13</a>
+          <a href="tic-disorder/hapcheon/">틱장애14</a>
+          <a href="tic-disorder/hadong/">틱장애15</a>
+          <a href="tic-disorder/namhae/">틱장애16</a>
+          <a href="tic-disorder/geochang/">틱장애17</a>
+          <a href="tic-disorder/sancheong/">틱장애18</a>
+          <a href="tic-disorder/hamyang/">틱장애19</a>
+          <span class="block w-full h-0"></span>
+          <a href="adhd/gimhae/">ADHD1</a>
+          <a href="adhd/changwon/">ADHD2</a>
+          <a href="adhd/masan/">ADHD3</a>
+          <a href="adhd/jinhae/">ADHD4</a>
+          <a href="adhd/jinju/">ADHD5</a>
+          <a href="adhd/geoje/">ADHD6</a>
+          <a href="adhd/tongyeong/">ADHD7</a>
+          <a href="adhd/miryang/">ADHD8</a>
+          <a href="adhd/sacheon/">ADHD9</a>
+          <a href="adhd/haman/">ADHD10</a>
+          <a href="adhd/changnyeong/">ADHD11</a>
+          <a href="adhd/uiryeong/">ADHD12</a>
+          <a href="adhd/goseong/">ADHD13</a>
+          <a href="adhd/hapcheon/">ADHD14</a>
+          <a href="adhd/hadong/">ADHD15</a>
+          <a href="adhd/namhae/">ADHD16</a>
+          <a href="adhd/geochang/">ADHD17</a>
+          <a href="adhd/sancheong/">ADHD18</a>
+          <a href="adhd/hamyang/">ADHD19</a>
+          <span class="block w-full h-0"></span>
+          <a href="autonomic/gimhae/">자율신경1</a>
+          <a href="autonomic/changwon/">자율신경2</a>
+          <a href="autonomic/masan/">자율신경3</a>
+          <a href="autonomic/jinhae/">자율신경4</a>
+          <a href="autonomic/jinju/">자율신경5</a>
+          <a href="autonomic/geoje/">자율신경6</a>
+          <a href="autonomic/tongyeong/">자율신경7</a>
+          <a href="autonomic/miryang/">자율신경8</a>
+          <a href="autonomic/sacheon/">자율신경9</a>
+          <a href="autonomic/haman/">자율신경10</a>
+          <a href="autonomic/changnyeong/">자율신경11</a>
+          <a href="autonomic/uiryeong/">자율신경12</a>
+          <a href="autonomic/goseong/">자율신경13</a>
+          <a href="autonomic/hapcheon/">자율신경14</a>
+          <a href="autonomic/hadong/">자율신경15</a>
+          <a href="autonomic/namhae/">자율신경16</a>
+          <a href="autonomic/geochang/">자율신경17</a>
+          <a href="autonomic/sancheong/">자율신경18</a>
+          <a href="autonomic/hamyang/">자율신경19</a>
+          <span class="block w-full h-0"></span>
+          <a href="insomnia/gimhae/">불면증1</a>
+          <a href="insomnia/changwon/">불면증2</a>
+          <a href="insomnia/masan/">불면증3</a>
+          <a href="insomnia/jinhae/">불면증4</a>
+          <a href="insomnia/jinju/">불면증5</a>
+          <a href="insomnia/geoje/">불면증6</a>
+          <a href="insomnia/tongyeong/">불면증7</a>
+          <a href="insomnia/miryang/">불면증8</a>
+          <a href="insomnia/sacheon/">불면증9</a>
+          <a href="insomnia/haman/">불면증10</a>
+          <a href="insomnia/changnyeong/">불면증11</a>
+          <a href="insomnia/uiryeong/">불면증12</a>
+          <a href="insomnia/goseong/">불면증13</a>
+          <a href="insomnia/hapcheon/">불면증14</a>
+          <a href="insomnia/hadong/">불면증15</a>
+          <a href="insomnia/namhae/">불면증16</a>
+          <a href="insomnia/geochang/">불면증17</a>
+          <a href="insomnia/sancheong/">불면증18</a>
+          <a href="insomnia/hamyang/">불면증19</a>
+          <span class="block w-full h-0"></span>
+          <a href="hyperhidrosis/gimhae/">다한증1</a>
+          <a href="hyperhidrosis/changwon/">다한증2</a>
+          <a href="hyperhidrosis/masan/">다한증3</a>
+          <a href="hyperhidrosis/jinhae/">다한증4</a>
+          <a href="hyperhidrosis/jinju/">다한증5</a>
+          <a href="hyperhidrosis/geoje/">다한증6</a>
+          <a href="hyperhidrosis/tongyeong/">다한증7</a>
+          <a href="hyperhidrosis/miryang/">다한증8</a>
+          <a href="hyperhidrosis/sacheon/">다한증9</a>
+          <a href="hyperhidrosis/haman/">다한증10</a>
+          <a href="hyperhidrosis/changnyeong/">다한증11</a>
+          <a href="hyperhidrosis/uiryeong/">다한증12</a>
+          <a href="hyperhidrosis/goseong/">다한증13</a>
+          <a href="hyperhidrosis/hapcheon/">다한증14</a>
+          <a href="hyperhidrosis/hadong/">다한증15</a>
+          <a href="hyperhidrosis/namhae/">다한증16</a>
+          <a href="hyperhidrosis/geochang/">다한증17</a>
+          <a href="hyperhidrosis/sancheong/">다한증18</a>
+          <a href="hyperhidrosis/hamyang/">다한증19</a>
+          <span class="block w-full h-0"></span>
+          <a href="panic/gimhae/">공황장애1</a>
+          <a href="panic/changwon/">공황장애2</a>
+          <a href="panic/masan/">공황장애3</a>
+          <a href="panic/jinhae/">공황장애4</a>
+          <a href="panic/jinju/">공황장애5</a>
+          <a href="panic/geoje/">공황장애6</a>
+          <a href="panic/tongyeong/">공황장애7</a>
+          <a href="panic/miryang/">공황장애8</a>
+          <a href="panic/sacheon/">공황장애9</a>
+          <a href="panic/haman/">공황장애10</a>
+          <a href="panic/changnyeong/">공황장애11</a>
+          <a href="panic/uiryeong/">공황장애12</a>
+          <a href="panic/goseong/">공황장애13</a>
+          <a href="panic/hapcheon/">공황장애14</a>
+          <a href="panic/hadong/">공황장애15</a>
+          <a href="panic/namhae/">공황장애16</a>
+          <a href="panic/geochang/">공황장애17</a>
+          <a href="panic/sancheong/">공황장애18</a>
+          <a href="panic/hamyang/">공황장애19</a>
+          <span class="block w-full h-0"></span>
+          <a href="syncope/gimhae/">실신1</a>
+          <a href="syncope/changwon/">실신2</a>
+          <a href="syncope/masan/">실신3</a>
+          <a href="syncope/jinhae/">실신4</a>
+          <a href="syncope/jinju/">실신5</a>
+          <a href="syncope/geoje/">실신6</a>
+          <a href="syncope/tongyeong/">실신7</a>
+          <a href="syncope/miryang/">실신8</a>
+          <a href="syncope/sacheon/">실신9</a>
+          <a href="syncope/haman/">실신10</a>
+          <a href="syncope/changnyeong/">실신11</a>
+          <a href="syncope/uiryeong/">실신12</a>
+          <a href="syncope/goseong/">실신13</a>
+          <a href="syncope/hapcheon/">실신14</a>
+          <a href="syncope/hadong/">실신15</a>
+          <a href="syncope/namhae/">실신16</a>
+          <a href="syncope/geochang/">실신17</a>
+          <a href="syncope/sancheong/">실신18</a>
+          <a href="syncope/hamyang/">실신19</a>
+          <span class="block w-full h-0"></span>
+          <a href="digestive/gimhae/">소화장애1</a>
+          <a href="digestive/changwon/">소화장애2</a>
+          <a href="digestive/masan/">소화장애3</a>
+          <a href="digestive/jinhae/">소화장애4</a>
+          <a href="digestive/jinju/">소화장애5</a>
+          <a href="digestive/geoje/">소화장애6</a>
+          <a href="digestive/tongyeong/">소화장애7</a>
+          <a href="digestive/miryang/">소화장애8</a>
+          <a href="digestive/sacheon/">소화장애9</a>
+          <a href="digestive/haman/">소화장애10</a>
+          <a href="digestive/changnyeong/">소화장애11</a>
+          <a href="digestive/uiryeong/">소화장애12</a>
+          <a href="digestive/goseong/">소화장애13</a>
+          <a href="digestive/hapcheon/">소화장애14</a>
+          <a href="digestive/hadong/">소화장애15</a>
+          <a href="digestive/namhae/">소화장애16</a>
+          <a href="digestive/geochang/">소화장애17</a>
+          <a href="digestive/sancheong/">소화장애18</a>
+          <a href="digestive/hamyang/">소화장애19</a>
         </div>
       </nav>
     </div>
