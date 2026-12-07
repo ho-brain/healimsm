@@ -170,7 +170,8 @@ def home_order(items: list[dict], limit: int) -> list[dict]:
 
 
 def inject(path: Path, items: list[dict]) -> None:
-    text = path.read_text(encoding="utf-8")
+    # read_bytes/write_bytes: 원본의 CRLF 줄바꿈을 그대로 보존합니다.
+    text = path.read_bytes().decode("utf-8")
     start = text.find("<!-- NEWS_LIST_START -->")
     end = text.find("<!-- NEWS_LIST_END -->")
     if start < 0 or end < 0:
@@ -181,7 +182,7 @@ def inject(path: Path, items: list[dict]) -> None:
     block = ("<!-- NEWS_LIST_START -->" + body.replace("\n", newline) + newline +
              "            <!-- NEWS_LIST_END -->")
     text = text[:start] + block + text[end + len("<!-- NEWS_LIST_END -->"):]
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(text.encode("utf-8"))
     print(f"  · {path.relative_to(ROOT)} → {len(items)}건")
 
 
@@ -231,8 +232,8 @@ def main() -> int:
         "items": items,
     }
 
-    (ROOT / "news-data.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    (ROOT / "news-data.json").write_bytes(
+        (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
     print(f"news-data.json → {len(items)}건")
 
