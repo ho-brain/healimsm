@@ -84,7 +84,9 @@
       display: block;
       width: 0;
     }
-    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#0B1120)과 같은 색으로 사람 눈에 보이지 않게 처리 (검색 크롤링용) */
+    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#0B1120)과 같은 색으로 사람 눈에 보이지 않게 하고,
+       레이아웃 자리도 차지하지 않도록 높이를 0으로 둔다 (검색 크롤링용 링크) */
+    .footer-link-map { height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border: 0 !important; }
     .footer-link-map a { color: #0B1120; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
     .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #0B1120; text-decoration: none; }
   </style>
@@ -699,7 +701,7 @@
       </div>
 
       <!-- 질환·지역별 진료 안내 링크 (상단 메뉴에는 노출하지 않음 / 푸터 배경색과 동일한 색으로 숨김) -->
-      <nav aria-label="질환·지역별 진료 안내" aria-hidden="true" class="footer-link-map pt-6 border-t border-white/5 select-none">
+      <nav aria-label="질환·지역별 진료 안내" aria-hidden="true" class="footer-link-map select-none">
         <div class="flex flex-wrap items-center justify-center gap-x-[6px] gap-y-1">
           <a href="../syncope/">질환 안내</a>
           <a href="../syncope/gimhae/">1</a>
