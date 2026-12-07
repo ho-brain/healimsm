@@ -1,6 +1,15 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/news-data.json
+  Cache-Control: public, max-age=600, must-revalidate
+
+/columns-data.json
+  Cache-Control: public, max-age=600, must-revalidate
+
+/api/*
+  Cache-Control: public, max-age=600
+
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
