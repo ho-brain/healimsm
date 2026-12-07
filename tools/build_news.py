@@ -18,6 +18,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -48,11 +49,20 @@ def clean(value: str | None) -> str:
     return WS_RE.sub(" ", html.unescape(TAG_RE.sub("", value))).strip()
 
 
-def fetch(query: str) -> str:
+def fetch(query: str, attempts: int = 3) -> str:
+    """Google 뉴스 RSS — 429(요청 과다)에는 잠시 쉬었다 다시 시도합니다."""
     url = RSS.format(q=urllib.parse.quote(query))
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as res:
-        return res.read().decode("utf-8", "replace")
+    last = None
+    for n in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=25) as res:
+                return res.read().decode("utf-8", "replace")
+        except Exception as exc:
+            last = exc
+            if n < attempts - 1:
+                time.sleep(4 * (n + 1))
+    raise last
 
 
 def parse(xml_text: str, feed_name: str) -> list[dict]:
@@ -175,8 +185,21 @@ def inject(path: Path, items: list[dict]) -> None:
     print(f"  · {path.relative_to(ROOT)} → {len(items)}건")
 
 
+def load_existing() -> dict[str, dict]:
+    path = ROOT / "news-data.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    items = data.get("items", []) if isinstance(data, dict) else data
+    return {key(i): i for i in items if isinstance(i, dict) and i.get("title") and i.get("url")}
+
+
 def main() -> int:
-    collected: dict[str, dict] = {}
+    collected: dict[str, dict] = load_existing()
+    known = len(collected)
     for name, query in FEEDS:
         try:
             items = parse(fetch(query), name)
@@ -195,6 +218,7 @@ def main() -> int:
     if not collected:
         print("[error] 수집된 기사가 없어 기존 news-data.json 을 유지합니다.", file=sys.stderr)
         return 1
+    print(f"기존 {known}건 + 새 수집 → 총 {len(collected)}건")
 
     items = sorted(collected.values(),
                    key=lambda i: (i["date"], i["featured"], i["title"]),
