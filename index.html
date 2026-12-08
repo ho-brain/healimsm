@@ -5,11 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>부산서면 틱장애 치료 병원 ㅣ 해아림한의원 부산서면점ㅣ 어린이틱장애, 성인틱장애, 음성틱장애, 뚜렛장애</title>
   <meta name="description" content="부산서면 틱장애 치료 병원 ㅣ 해아림한의원 부산서면점ㅣ 어린이틱장애, 성인틱장애, 음성틱장애, 뚜렛장애. 눈깜빡임·음음소리 같은 틱 증상을 뇌신경·자율신경 균형과 함께 살펴 1:1 맞춤 진료합니다.">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://healimsm.com/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <style>
+    /* 사이트 전체는 Pretendard(고딕)로 단정하게 간다.
+       고운돋움은 '원장이 직접 하는 이야기'(인사말 본문)에만 .font-voice 로 쓴다.
+       고운돋움은 굵기 400 하나뿐이라 넓게 쓰면 글자에 힘이 없어진다. */
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      letter-spacing: -0.03em;
+    }
+    h1 { letter-spacing: -0.04em; }
+
+    /* 원장이 직접 하는 이야기 — 사람 목소리에 가까운 고운돋움 */
+    .font-voice, .font-voice p, .font-voice strong {
+      font-family: 'Gowun Dodum', 'Pretendard', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#16233F)과 같은 색으로 사람 눈에 보이지 않게 하고,
+       레이아웃 자리도 차지하지 않도록 높이를 0으로 둔다 (검색 크롤링용 링크) */
+    .footer-link-map { height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+    .footer-link-map a { color: #16233F; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
+    .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #16233F; text-decoration: none; }
+  </style>
 
   <!-- Pretendard Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- 고운돋움 (Gowun Dodum) — 본문용. 굵기 400 단일 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+  <!-- 이미지 대체 박스 헬퍼 (본문 파싱 전에 정의되어야 onerror 에서 사용 가능) -->
+  <script>
+    // 사진 파일이 아직 없을 때 표시할 대체 박스
+    function makePhotoPlaceholder(label, path, sizeClass) {
+      const box = document.createElement('div');
+      box.className = sizeClass + ' bg-slate-100 border border-dashed border-slate-300 flex flex-col items-center justify-center gap-1.5 text-center px-4';
+      box.innerHTML =
+        '<span class="text-sm font-bold text-slate-500">' + label + '</span>' +
+        '<span class="text-[11px] text-slate-400 font-mono break-all">' + path + '</span>' +
+        '<span class="text-[11px] text-slate-400">이미지 파일을 추가해 주세요</span>';
+      return box;
+    }
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,6 +59,7 @@
         extend: {
           fontFamily: {
             sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            display: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
           },
           letterSpacing: {
             tighter: '-0.03em',
@@ -26,22 +67,47 @@
             normal: '-0.01em',
           },
           colors: {
+            // 클리어 블루(주조·질환) — 지정색 #1D6FE0 을 500 에 둔다. 기존 teal 자리
+            teal: {
+              50:'#F1F6FE', 100:'#DEEBFC', 200:'#BFD8F9', 300:'#93BDF4', 400:'#5E99EC',
+              500:'#1D6FE0', 600:'#1659BB', 700:'#154A97', 800:'#163F7B', 900:'#152F58', 950:'#0E1C33'
+            },
+            // 딥 포레스트(검사·진단) — 카키보다 푸른 기가 돌아 구분된다. 기존 emerald 자리
+            emerald: {
+              50:'#EEF6F1', 100:'#D9EADF', 200:'#B2D3C0', 300:'#84B69B', 400:'#5C9478',
+              500:'#3F7A5C', 600:'#2F6249', 700:'#274E3B', 800:'#213F31', 900:'#1D342A', 950:'#0C1B14'
+            },
+            // 클리어 블루(강조) — 주조와 같은 계열. 짙은 남색 패널 위에서는 밝은 쪽을 쓴다. 기존 amber 자리
+            amber: {
+              50:'#F1F6FE', 100:'#DEEBFC', 200:'#BFD8F9', 300:'#93BDF4', 400:'#5E99EC',
+              500:'#1D6FE0', 600:'#1659BB', 700:'#154A97', 800:'#163F7B', 900:'#152F58', 950:'#0E1C33'
+            },
+            // 네이비 그레이(중립) — 글자·테두리에 푸른 기를 넣어 또렷하게. 기존 slate 자리
+            slate: {
+              50:'#F8FAFC', 100:'#EFF3F8', 200:'#DFE6F0', 300:'#C2CDE0', 400:'#909EBC',
+              500:'#677699', 600:'#4E5C7E', 700:'#3B4865', 800:'#2C3752', 900:'#1F2942', 950:'#16233F'
+            },
+            // 브릭(필수 표시·삭제·오류 등 기능 경고 전용). 기존 rose 자리
+            rose: {
+              50:'#FBF1EE', 100:'#F6DED8', 200:'#EBBDB1', 300:'#DB9483', 400:'#C56C57',
+              500:'#AD4F38', 600:'#93402C', 700:'#773424', 800:'#602B1F', 900:'#50251C', 950:'#2C100B'
+            },
             toss: {
-              black: '#0B1120',
+              black: '#16233F',
               card: '#FFFFFF',
-              bg: '#F8FAFC',
-              subtle: '#F1F5F9',
-              primary: '#0F766E',
-              accent: '#0D9488',
-              tealLight: '#F0FDFA',
+              bg: '#F4F7FB',
+              subtle: '#F4F4F2',
+              primary: '#1659BB',
+              accent: '#1D6FE0',
+              tealLight: '#F1F6FE',
               kakao: '#FEE500',
               naver: '#03C75A'
             }
           },
           boxShadow: {
-            'soft-sm': '0 2px 8px -2px rgba(11, 17, 32, 0.04), 0 1px 4px -1px rgba(11, 17, 32, 0.02)',
-            'soft': '0 12px 32px -4px rgba(11, 17, 32, 0.05), 0 4px 12px -2px rgba(11, 17, 32, 0.02)',
-            'soft-lg': '0 24px 48px -8px rgba(11, 17, 32, 0.08), 0 8px 24px -4px rgba(11, 17, 32, 0.03)',
+            'soft-sm': '0 2px 8px -2px rgba(22, 35, 63, 0.05), 0 1px 4px -1px rgba(22, 35, 63, 0.03)',
+            'soft': '0 12px 32px -4px rgba(22, 35, 63, 0.07), 0 4px 12px -2px rgba(22, 35, 63, 0.03)',
+            'soft-lg': '0 24px 48px -8px rgba(22, 35, 63, 0.10), 0 8px 24px -4px rgba(22, 35, 63, 0.04)',
           }
         }
       }
@@ -52,7 +118,7 @@
   <script src="assets/news.js" defer></script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.47.0/dist/umd/lucide.min.js"></script>
 
   <style>
     body {
@@ -86,11 +152,6 @@
       display: block;
       width: 0;
     }
-    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#0B1120)과 같은 색으로 사람 눈에 보이지 않게 하고,
-       레이아웃 자리도 차지하지 않도록 높이를 0으로 둔다 (검색 크롤링용 링크) */
-    .footer-link-map { height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border: 0 !important; }
-    .footer-link-map a { color: #0B1120; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
-    .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #0B1120; text-decoration: none; }
   </style>
 </head>
 <body class="bg-toss-bg text-slate-900 antialiased selection:bg-teal-600 selection:text-white">
@@ -102,59 +163,51 @@
         
         <!-- Logo -->
         <a href="#" class="flex items-center gap-3.5 group">
-          <svg class="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="healimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#14B8A6" />
-                <stop offset="60%" stop-color="#0F766E" />
-                <stop offset="100%" stop-color="#0369A1" />
-              </linearGradient>
-            </defs>
-            <path d="M 38 65 C 20 62 18 36 44 26 C 74 15 104 32 101 64 C 98 88 72 102 56 94 C 47 89 48 76 59 74 C 70 72 82 66 81 53 C 80 40 64 34 50 40 C 37 45 36 58 48 64 C 54 67 52 75 44 75 C 40 75 35 70 38 65 Z" fill="url(#healimGrad)" />
-            <circle cx="61" cy="57" r="8.5" fill="#F59E0B" />
-          </svg>
+          <img src="assets/logo.png" alt="해아림한의원 로고"
+               class="w-11 h-11 shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105" />
           
           <div class="flex flex-col">
             <span class="text-[11px] font-medium text-slate-400 tracking-tight leading-none mb-1">마음까지 헤아리는</span>
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xl font-black text-toss-black tracking-tight">해아림한의원</span>
+              <span class="text-xl font-black text-toss-black tracking-tight font-display">해아림한의원</span>
               <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100">부산서면점</span>
             </div>
           </div>
         </a>
 
         <!-- Desktop Menu -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-slate-600 whitespace-nowrap">
-          <a href="#greeting" class="hover:text-toss-black transition">원장 인사말</a>
-          <a href="#doctor" class="hover:text-toss-black transition">약력·치료철학</a>
-          <a href="#specialty" class="hover:text-toss-black transition">9대 특화진료</a>
-          <a href="#diagnosis" class="hover:text-toss-black transition">진단·검사안내</a>
-          <a href="#media" class="hover:text-toss-black transition">영상·블로그</a>
+        <nav class="hidden md:flex items-center gap-x-5 lg:gap-x-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+          <a href="#greeting" class="hover:text-toss-black transition">인사말</a>
+          <a href="#doctor" class="hover:text-toss-black transition">약력</a>
+          <a href="#specialty" class="hover:text-toss-black transition">특화진료</a>
+          <a href="#diagnosis" class="hover:text-toss-black transition">검사안내</a>
+          <a href="#tour" class="hover:text-toss-black transition">둘러보기</a>
+          <a href="#media" class="hover:text-toss-black transition">미디어</a>
           <a href="news/" class="hover:text-toss-black transition">언론보도</a>
           <a href="column/" class="hover:text-toss-black transition">칼럼</a>
-          <a href="#contact" class="hover:text-toss-black transition">진료시간·오시는길</a>
+          <a href="#contact" class="hover:text-toss-black transition">오시는길</a>
         </nav>
 
         <!-- Action Buttons -->
-        <div class="hidden xl:flex items-center gap-3">
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-900 bg-toss-kakao rounded-xl hover:opacity-90 transition shadow-soft-sm">
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-900 bg-toss-kakao rounded-xl hover:opacity-90 transition shadow-soft-sm">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
             <span>카톡 1:1 상담</span>
           </a>
 
-          <button onclick="requestAdminAuth()" class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition" title="관리자 전용 예약 확인 (단축키: Ctrl+Shift+A)">
-            <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-500"></i>
-            <span>원내관리 <span id="adminHeaderBadge" class="hidden px-1.5 py-0.2 text-[10px] bg-rose-500 text-white rounded-full">0</span></span>
+          <button onclick="requestAdminAuth()" aria-label="원내 예약 관리" class="relative flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition" title="관리자 전용 예약 확인 (단축키: Ctrl+Shift+A)">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span id="adminHeaderBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] px-1 text-[10px] leading-4 text-center bg-rose-500 text-white rounded-full">0</span>
           </button>
 
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-toss-naver text-white text-xs font-bold hover:opacity-90 transition shadow-soft">
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-toss-naver text-white text-xs font-bold hover:opacity-90 transition shadow-soft">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             <span>네이버 예약</span>
           </a>
         </div>
 
         <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" class="p-2 rounded-xl text-slate-700 lg:hidden hover:bg-slate-100 transition focus:outline-none" aria-label="메뉴 열기">
+        <button id="mobileMenuBtn" class="p-2 rounded-xl text-slate-700 md:hidden hover:bg-slate-100 transition focus:outline-none" aria-label="메뉴 열기">
           <i data-lucide="menu" id="menuOpenIcon" class="w-6 h-6"></i>
           <i data-lucide="x" id="menuCloseIcon" class="w-6 h-6 hidden"></i>
         </button>
@@ -162,22 +215,23 @@
     </div>
 
     <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 px-6 py-6 shadow-soft-lg transition-all">
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 px-6 py-6 shadow-soft-lg transition-all">
       <div class="flex flex-col space-y-4">
         <a href="#greeting" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">대표원장 인사말</a>
         <a href="#doctor" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">약력 및 치료철학</a>
         <a href="#specialty" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">9대 중점 특화 진료 과목</a>
         <a href="#diagnosis" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">6단계 정밀 진단·검사</a>
-        <a href="#media" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">영상 &amp; 블로그</a>
-        <a href="#press" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">언론보도</a>
-        <a href="#column" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">원장 칼럼</a>
+        <a href="#media" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">미디어 & 칼럼</a>
+        <a href="news/" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">언론보도</a>
+        <a href="column/" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">원장 칼럼</a>
         <a href="#contact" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">진료시간 및 오시는 길</a>
+        <a href="#tour" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">둘러보기</a>
         <div class="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
             카카오톡 실시간 상담
           </a>
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-naver text-white font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-naver text-white font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             네이버 실시간 예약
           </a>
@@ -192,28 +246,24 @@
 
   <main class="pt-20">
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative py-28 sm:py-36 overflow-hidden flex items-center bg-[#F7F7F6] border-b border-slate-200/60" style="background-image: radial-gradient(1100px 520px at 50% -8%, rgba(15, 118, 110, 0.055), rgba(15, 118, 110, 0) 70%);">
-      <!-- Background Oriental Painting Image -->
-      <div class="absolute inset-0 pointer-events-none z-0">
-        <!-- 수묵화 배경(assets/hero_bg.png)은 원본 저장소에 포함되어 있지 않아 비워 둡니다.
-             파일이 준비되면 아래 자리에 <img>를 되살리면 됩니다. -->
-        <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/60 backdrop-blur-[0.5px]"></div>
-      </div>
+    <section class="relative py-28 sm:py-36 overflow-hidden flex items-center bg-white border-b border-slate-200/60">
+      <!-- 배경: 수묵화 이미지 대신 팔레트에 맞춘 은은한 그라데이션 -->
+      <div class="absolute inset-0 pointer-events-none z-0 bg-gradient-to-b from-white via-toss-bg to-teal-50"></div>
 
       <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10 w-full">
         <div class="max-w-3xl mx-auto text-center space-y-8">
           
           <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-teal-200/80 text-xs font-bold text-teal-900 shadow-soft-sm">
             <span class="w-2 h-2 rounded-full bg-teal-600 animate-ping"></span>
-            한방신경정신 전문 진료 1:1 맞춤 클리닉
+            한방신경정신과 중심 1:1 맞춤 진료 · 전 진료 예약제
           </div>
 
-          <h1 class="text-[26px] sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.22] text-slate-900 drop-shadow-sm">
-            <span class="block">부산서면 틱장애 치료 병원</span>
-            <span class="block my-0.5 text-[11px] sm:text-sm font-light leading-none text-slate-200">ㅣ</span>
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-teal-700 to-slate-900">해아림한의원 부산서면점</span>
-            <span class="block my-0.5 text-[11px] sm:text-sm font-light leading-none text-slate-200">ㅣ</span>
-            <span class="block mt-3 text-sm sm:text-lg lg:text-xl font-bold text-slate-600 leading-relaxed">어린이틱장애, 성인틱장애, 음성틱장애, 뚜렛장애</span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.18] text-slate-900 drop-shadow-sm">
+            부산서면 틱장애 치료 병원<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-teal-700 to-slate-900">
+              해아림한의원 부산서면점
+            </span>
+            <span class="block mt-5 text-base sm:text-lg lg:text-xl font-bold text-teal-800 tracking-tight">어린이틱장애 · 성인틱장애 · 음성틱장애 · 뚜렛장애</span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-medium max-w-2xl mx-auto">
@@ -222,11 +272,11 @@
           </p>
 
           <div class="pt-4 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
-            <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 bg-[#087F78] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition-all duration-300 hover:scale-[1.02] shadow-soft-lg flex items-center justify-center gap-2">
+            <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 bg-[#1659BB] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition-all duration-300 hover:scale-[1.02] shadow-soft-lg flex items-center justify-center gap-2">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
               <span>네이버 1:1 맞춤 예약하기</span>
             </a>
-            <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-[#F5D96B] hover:opacity-95 text-[#263238] font-bold rounded-2xl text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-soft-sm">
+            <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-[#F5D96B] hover:opacity-95 text-[#16233F] font-bold rounded-2xl text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-soft-sm">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
               <span>카카오톡 부산서면점 상담</span>
             </a>
@@ -234,12 +284,12 @@
 
           <div class="pt-10 grid grid-cols-3 gap-4 border-t border-slate-300/70 max-w-xl mx-auto text-left">
             <div>
-              <div class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">박사과정</div>
-              <div class="text-xs text-slate-600 mt-0.5 font-medium">한방신경정신 전공</div>
+              <div class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">학회 정회원</div>
+              <div class="text-xs text-slate-600 mt-0.5 font-medium">한방신경정신과·한방소아과학회</div>
             </div>
             <div>
-              <div class="text-xl sm:text-2xl font-black text-teal-700 tracking-tight">해아림</div>
-              <div class="text-xs text-slate-600 mt-0.5 font-medium">네트워크 진료 노하우</div>
+              <div class="text-xl sm:text-2xl font-black text-teal-700 tracking-tight">초진 90~120분</div>
+              <div class="text-xs text-slate-600 mt-0.5 font-medium">정밀검사 + 1:1 심층상담</div>
             </div>
             <div>
               <div class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">서면역</div>
@@ -263,30 +313,18 @@
               <div class="absolute -inset-2 bg-gradient-to-tr from-teal-600/20 to-teal-100/40 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition duration-500"></div>
               
               <div class="relative bg-white rounded-3xl p-3 sm:p-4 shadow-soft border border-slate-100 overflow-hidden">
-                <div class="relative w-full h-[480px] sm:h-[580px] rounded-2xl overflow-hidden bg-gradient-to-br from-teal-50 via-white to-slate-100 border border-teal-100/60">
-                  <div class="absolute inset-0 flex flex-col items-center justify-center gap-6 px-8 sm:px-12 text-center">
-                    <svg class="w-14 h-14 sm:w-16 sm:h-16 opacity-90" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <path d="M 38 65 C 20 62 18 36 44 26 C 74 15 104 32 101 64 C 98 88 72 102 56 94 C 47 89 48 76 59 74 C 70 72 82 66 81 53 C 80 40 64 34 50 40 C 37 45 36 58 48 64 C 54 67 52 75 44 75 C 40 75 35 70 38 65 Z" fill="url(#healimGrad)" />
-                      <circle cx="61" cy="57" r="8.5" fill="#F59E0B" />
-                    </svg>
-                    <div class="space-y-3">
-                      <p class="text-[10px] font-bold tracking-[0.32em] text-teal-800/60">HEALIM KOREAN MEDICINE</p>
-                      <p class="text-lg sm:text-xl font-black text-slate-800 leading-snug tracking-tight">
-                        마음까지 헤아리는<br/>
-                        1:1 맞춤 뇌신경 클리닉
-                      </p>
-                      <p class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-tight">해아림한의원 부산서면점 대표원장 맹아름</p>
-                    </div>
-                  </div>
-                  <!-- 원장 사진(assets/director_yu.png)이 준비되면 아래 자리에 넣습니다.
-                       <img src="assets/director_yu.png" alt="해아림한의원 부산서면점 대표원장 맹아름" class="relative w-full h-full object-cover object-top rounded-2xl"> -->
-                </div>
+                <img 
+                  src="assets/director_maeng.jpg" 
+                  alt="해아림한의원 부산서면점 대표원장 맹아름" 
+                  onerror="this.onerror=null; this.replaceWith(makePhotoPlaceholder('대표원장 맹아름 사진', 'assets/director_maeng.jpg', 'w-full max-w-[400px] mx-auto h-[600px] rounded-2xl'));"
+                  class="w-full max-w-[400px] mx-auto block rounded-2xl"
+                />
                 <div class="mt-4 px-2 pb-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span class="text-xs sm:text-sm font-bold text-teal-700 block">해아림한의원 부산서면점</span>
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">대표원장 맹아름</h3>
                   </div>
-                  <span class="text-sm sm:text-[15px] font-extrabold text-teal-900 bg-teal-50/90 border border-teal-200 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-soft-sm self-start sm:self-auto shrink-0">한방신경정신과 박사과정 · 이학석사</span>
+                  <span class="text-sm sm:text-[15px] font-extrabold text-teal-900 bg-teal-50/90 border border-teal-200 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl shadow-soft-sm self-start sm:self-auto shrink-0">한방신경정신과 박사 과정·이학석사</span>
                 </div>
               </div>
             </div>
@@ -308,37 +346,37 @@
             </div>
 
             <!-- Quote Highlight Box -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/80 border border-teal-100 text-teal-950 font-black text-lg sm:text-xl tracking-tight leading-snug shadow-soft-sm">
-              "증상 너머의 삶, 치유의 여정을 함께합니다"
+            <div class="font-voice p-5 sm:p-6 rounded-2xl bg-teal-50/80 border border-teal-100 text-teal-950 font-black text-lg sm:text-xl tracking-tight leading-snug shadow-soft-sm">
+              "제 가족과 제 아이를 치료하는 마음으로 진료합니다"
             </div>
 
             <!-- Greeting Body -->
-            <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <div class="font-voice space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
               <p>
-                <strong>틱장애, ADHD, 강박증, 불안장애</strong>와 같은 신경정신과적 증상은 일상의 많은 부분을 힘들게 만들 수 있습니다. 하지만 증상에만 집중하다 보면 정작 내가 원하는 삶과 앞으로의 방향을 바라보기 어려워지기도 합니다.
+                요즘 우리는 이전 그 어떤 시대보다 빠른 변화와 치열한 경쟁, 그리고 다양한 미디어의 자극 속에서 살아가고 있습니다. 하지만 바쁜 삶 속에서 정작 가장 중요한 자신을 돌보고 챙기는 시간은 줄어들면서 내 몸과 마음에 병이 생기는 것은 알아채지 못하고 있습니다.
               </p>
               
               <p class="font-medium text-slate-800">
-                제가 지향하는 진료는 증상의 완화뿐 아니라, <strong>환자분이 자신의 삶을 다시 바라볼 수 있도록 돕는 것</strong>입니다.
+                <strong>신경정신질환은 환자분의 의지가 약해서 발병하고 치료되지 못하는 것이 아니라, 체계적인 진단과 치료가 꼭 필요한 질병입니다.</strong> 치료를 지체하게 되면 결국 중요한 치료 시기를 늦추게 되어 치료되기까지 더욱 힘들고 오래 걸리게 되는 악순환을 반복하게 됩니다.
               </p>
 
               <p>
-                이를 위해 먼저 <strong>신체 상태를 세심하게 살핍니다.</strong> 저는 경북포항의료원 한방과장을 거쳐 여러 한의원에서 대표원장·진료원장으로 폭넓은 환자분들을 진료해 왔습니다. 이러한 임상 경험을 바탕으로 현재의 증상과 신체 상태를 종합적으로 살피고, 필요한 한방치료 방향을 함께 찾아갑니다.
+                같은 병이라도 개개인이 경험한 매일의 상황이 다르고, 사람마다 가지고 있는 고유한 체질이 다르기 때문에 병이 생기게 된 원인은 환자분마다 다를 수밖에 없습니다. 따라서 환자 개인의 고유한 체질을 고려하여 <strong>몸과 마음의 균형을 맞추는데 초점을 맞춘 한방치료</strong>가 신경정신질환 치료에 있어 더욱 근본적인 도움을 줄 수 있습니다.
               </p>
 
               <p>
-                또한 <strong>동의대학교 한방신경정신과 박사과정</strong>을 밟으며, 인지행동심리상담사·아동청소년심리상담사 1급 등 심리상담 자격을 함께 갖추고 있습니다. 신체 증상과 함께 정서적·심리적 요인도 살펴, 증상에 가려진 어려움을 이해하고자 합니다.
+                더욱이 외부의 자극에 대해 성인보다 더 민감하게 영향을 받는 소아청소년들이 자극적인 매체에 과도하게 노출되면서 <strong>틱장애, ADHD, 학습능력저하</strong> 등과 같은 질병의 발병율이 더욱 증가하고 있는 추세입니다. 사랑하는 내 아이가 아프고 힘들어할 때 부모가 대신해 줄 수 없는 것이 얼마나 힘들고 괴로운 일인지, 저 또한 한의사이기 이전에 아이를 키우는 엄마로써 그런 부모님의 마음을 충분히 공감할 수 있습니다.
               </p>
 
               <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-800 font-bold space-y-1">
-                <p>몸과 마음을 함께 살피는 진료,</p>
-                <p>증상 너머의 삶을 바라보는 진료.</p>
-                <p class="text-teal-800 pt-1 font-extrabold text-sm sm:text-base">그것이 제가 해아림에서 지향하는 진료입니다.</p>
+                <p>제 가족과 제 아이를 치료하는 마음으로</p>
+                <p>내원하시는 한 분, 한 분의 이야기에</p>
+                <p class="text-teal-800 pt-1 font-extrabold text-sm sm:text-base">진심으로 경청하겠습니다.</p>
               </div>
 
               <div class="pt-3 border-t border-slate-200/80">
                 <p class="font-bold text-teal-800 text-base sm:text-lg">
-                  신경계의 안정이 삶의 기반이 됩니다. 몸의 균형을 회복하여 마음이 숨 쉴 수 있도록 돕겠습니다.
+                  환자분의 힘든 몸부터 마음까지 가슴깊이 헤아려 하루빨리 건강하고 행복하게 생활할 수 있도록 최선을 다해 치료하겠습니다.
                 </p>
               </div>
             </div>
@@ -376,12 +414,16 @@
             <div class="p-7 sm:p-9 rounded-3xl bg-toss-bg border border-slate-100 shadow-soft-sm flex-1 flex flex-col justify-between">
               <div class="font-bold text-slate-900 border-b border-slate-200/80 pb-4 text-lg sm:text-xl flex items-center gap-2.5">
                 <i data-lucide="check-circle" class="w-5 h-5 text-teal-700"></i>
-                학력 및 전문 자격
+                전문 자격 및 주요 경력
               </div>
               <ul class="space-y-3.5 sm:space-y-4 text-[15px] sm:text-base leading-relaxed text-slate-700 py-3">
+                <li class="flex items-start gap-2.5 -mx-3 px-3 py-2 rounded-xl bg-teal-50 border border-teal-100">
+                  <span class="text-teal-700 font-bold">•</span>
+                  <span class="text-teal-900"><strong>한방신경정신과 박사 과정</strong></span>
+                </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>동의대학교 한방신경정신과 박사과정</strong></span>
+                  <span><strong>이학석사(식품영양학)</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-teal-700 font-bold">•</span>
@@ -397,42 +439,11 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>대한한방비만학회</strong> 회원</span>
+                  <span>대한한방비만학회 회원 / 대한한의사협회 정회원</span>
                 </li>
-                <li class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5 pt-3 mt-1 border-t border-slate-200/80">
                   <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>대한한의사협회</strong> 정회원</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>인지행동심리상담사 1급</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>아동청소년심리상담사 1급</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>분노조절상담사 1급</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>명상지도사 1급</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span><strong>이학석사</strong> (식품영양학)</span>
-                </li>
-              </ul>
-
-              <div class="font-bold text-slate-900 border-b border-slate-200/80 pb-4 pt-2 text-lg sm:text-xl flex items-center gap-2.5">
-                <i data-lucide="briefcase" class="w-5 h-5 text-teal-700"></i>
-                주요 경력
-              </div>
-              <ul class="space-y-3.5 sm:space-y-4 text-[15px] sm:text-base leading-relaxed text-slate-700 py-3">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-teal-700 font-bold">•</span>
-                  <span>前) 경북포항의료원 한방과장</span>
+                  <span>前) <strong>경상북도 포항의료원</strong> 한방과장</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-teal-700 font-bold">•</span>
@@ -444,7 +455,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-teal-700 font-bold">•</span>
-                  <span><strong class="text-teal-800">現) 해아림한의원 부산서면점 대표원장</strong></span>
+                  <span>現) <strong>해아림한의원 부산서면점</strong> 대표원장</span>
                 </li>
               </ul>
             </div>
@@ -456,7 +467,7 @@
                 "몸의 균형이 잡혔을 때,<br/>비로소 온전한 마음의 변화가 시작됩니다"
               </h3>
               <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                틱장애, ADHD, 강박증, 불안장애, 불면증은 증상을 없애는 것에만 매몰되면 놓치는 것이 많습니다. 뇌신경계, 자율신경, 척추 정렬의 상관관계를 면밀히 살펴 신체적 기반을 마련하고, 한방신경정신 전공자로서 증상에 가려진 핵심 심리 조력을 병행합니다.
+                틱장애, ADHD, 강박증, 불안장애, 불면증은 증상을 없애는 것에만 매몰되면 놓치는 것이 많습니다. 해아림한의원 네트워크는 한의사 혼자의 개인적인 치료경험에 의존해 치료하는 것이 아니라, <strong>한방신경정신과 전문의·박사·석사</strong>로 구성된 의료진의 지속적 연구와 논문을 통한 검증으로 임상적 노하우를 공유하여, 한의학적 변증과 두뇌기능평가에 따른 처방과 치료법을 사용합니다.
               </p>
             </div>
 
@@ -676,63 +687,120 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-teal-50 px-3 py-1.5 rounded-lg">Diagnosis & Tests</span>
+          <span class="text-emerald-700 font-bold tracking-tight text-xs uppercase bg-emerald-50 px-3 py-1.5 rounded-lg">Diagnosis & Tests</span>
           <h2 class="text-3xl sm:text-4xl font-black text-toss-black tracking-tight">내원에서 검사·진단까지 6단계</h2>
           <p class="text-slate-500 text-sm sm:text-base">
-            대기 시간을 최소화하기 위해 예약제로 운영되며, 환자의 증상에 꼭 필요한 정밀 검사만을 선별 시행합니다.
+            초진은 검사부터 상담까지 한 자리에서 진행되어 <strong class="text-slate-700 font-bold">1시간 30분~2시간</strong>이 걸립니다.
+            대기 시간을 최소화하기 위해 전 진료 예약제로 운영하며, 증상에 꼭 필요한 검사만 선별해 시행합니다.
           </p>
+        </div>
+
+        <!-- 초진 소요 시간: 아래 6단계의 합계를 앞에 세워 강조 -->
+        <div class="mb-16 rounded-3xl bg-toss-black overflow-hidden shadow-soft-lg">
+          <div class="grid lg:grid-cols-12">
+
+            <!-- 초진 상담 사진 -->
+            <div class="lg:col-span-4 relative aspect-[4/3] lg:aspect-auto lg:min-h-[420px] bg-white/[0.06] border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+              <img
+                src="assets/first_visit_consult.jpg"
+                alt="해아림한의원 부산서면점 초진 상담 — 맹아름 대표원장이 뇌 모형으로 설명하는 모습"
+                loading="lazy"
+                onerror="this.onerror=null; this.replaceWith(makePhotoPlaceholder('초진 상담 사진', 'assets/first_visit_consult.jpg', 'absolute inset-0 w-full h-full'));"
+                class="absolute inset-0 w-full h-full object-cover object-center" />
+            </div>
+
+            <div class="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-center gap-2.5 border-b lg:border-b-0 lg:border-r border-white/10">
+              <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-300">First Visit</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-4xl sm:text-5xl font-black tracking-tight text-amber-300 tabular-nums">90~120</span>
+                <span class="text-lg sm:text-xl font-bold text-amber-300">분</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                첫 진료 한 번에 들이는 시간입니다.<br class="hidden sm:inline" />
+                검사와 상담을 같은 날 끝냅니다.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col gap-6">
+              <p class="text-[15px] sm:text-base leading-relaxed text-slate-200">
+                증상만 듣고 처방하지 않습니다.
+                <strong class="text-white font-bold">뇌기능·자율신경·심리 상태를 각각 측정해 원인을 확인한 뒤</strong>
+                치료 방향을 정하기 때문에, 첫 진료에는 1시간 30분에서 2시간이 필요합니다.
+                검사 결과는 당일 원장이 직접 설명드립니다.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
+                <div class="text-[11px] text-slate-400 font-medium">기초문항지</div>
+                <div class="text-sm font-bold text-white tabular-nums mt-0.5">약 10분</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
+                <div class="text-[11px] text-slate-400 font-medium">기능검사</div>
+                <div class="text-sm font-bold text-white tabular-nums mt-0.5">30~70분</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
+                <div class="text-[11px] text-slate-400 font-medium">설문지 작성</div>
+                <div class="text-sm font-bold text-white tabular-nums mt-0.5">약 10분</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
+                <div class="text-[11px] text-slate-400 font-medium">심층 상담진료</div>
+                <div class="text-sm font-bold text-white tabular-nums mt-0.5">약 30분</div>
+              </div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
         <!-- 6 Steps Flow -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4 mb-16">
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 01</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 01</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="phone-call" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">전화 예약</h4>
             <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5">사전 예약제</p>
           </div>
 
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 02</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 02</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="building-2" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">내원</h4>
             <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5">안내 데스크 접수</p>
           </div>
 
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 03</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 03</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="clipboard-edit" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">기초문항지</h4>
             <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5">약 10분 소요</p>
           </div>
 
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 04</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 04</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="cpu" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">기능검사</h4>
             <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5">약 30~70분</p>
           </div>
 
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 05</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 05</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="file-text" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">설문지 작성</h4>
             <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1.5">약 10분 소요</p>
           </div>
 
-          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-teal-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
-            <span class="text-xs sm:text-sm font-extrabold text-teal-700 block mb-2">STEP 06</span>
-            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-teal-800 shadow-soft-sm">
+          <div class="bg-toss-bg p-5 sm:p-6 rounded-2xl border border-slate-100/90 hover:border-emerald-200 transition shadow-soft-sm text-center flex flex-col items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 block mb-2">STEP 06</span>
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mx-auto mb-3 text-emerald-800 shadow-soft-sm">
               <i data-lucide="messages-square" class="w-6 h-6"></i>
             </div>
             <h4 class="font-black text-base sm:text-lg text-slate-900 leading-snug">심층 상담진료</h4>
@@ -743,34 +811,38 @@
         <!-- 5 Core Inspection Programs Grid -->
         <div class="bg-toss-bg rounded-3xl p-8 sm:p-12 border border-slate-100 shadow-soft-sm">
           <div class="flex items-center gap-3 mb-8">
-            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-soft-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-soft-sm">
               <i data-lucide="check-square" class="w-5 h-5"></i>
             </div>
             <h3 class="text-xl sm:text-2xl font-black text-toss-black tracking-tight">
-              해아림 보유 5대 정밀 검사 시스템
+              해아림 보유 6대 정밀 검사 시스템
             </h3>
           </div>
           
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
-              <strong class="text-teal-950 font-black block mb-2 text-base sm:text-lg tracking-tight">1. 한방진단검사</strong>
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">1. 한방진단검사</strong>
               <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">체질별 오장육부 허실 및 경락 기혈 순환 상태 파악</p>
             </div>
             <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
-              <strong class="text-teal-950 font-black block mb-2 text-base sm:text-lg tracking-tight">2. 32채널 뇌파검사</strong>
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">2. 32채널 뇌파검사</strong>
               <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">두뇌 영역별 뇌파 활성도 및 과각성/불균형 정밀 측정</p>
             </div>
             <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
-              <strong class="text-teal-950 font-black block mb-2 text-base sm:text-lg tracking-tight">3. 종합주의력검사 (CAT)</strong>
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">3. 종합주의력검사 (CAT)</strong>
               <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">단순/선택/지속 주의력 및 충동 억제 능력 정량화</p>
             </div>
             <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
-              <strong class="text-teal-950 font-black block mb-2 text-base sm:text-lg tracking-tight">4. 심리검사 (SCL / CBCL)</strong>
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">4. 심리검사 (SCL-90-R / CBCL)</strong>
               <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">정서적 불안, 우울, 강박, 사회적 적응도 척도 정밀 검사</p>
             </div>
-            <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition sm:col-span-2 lg:col-span-1">
-              <strong class="text-teal-950 font-black block mb-2 text-base sm:text-lg tracking-tight">5. 자율신경 (HRV) 검사</strong>
+            <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">5. 자율신경 (HRV) 검사</strong>
               <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">교감·부교감신경 활성도 및 신체 스트레스 저항도 측정</p>
+            </div>
+            <div class="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/70 shadow-soft-sm hover:shadow-soft transition">
+              <strong class="text-emerald-950 font-black block mb-2 text-base sm:text-lg tracking-tight">6. 적외선 체열검사 (DITI)</strong>
+              <p class="text-slate-600 text-sm sm:text-[15px] font-medium leading-relaxed">부위별 체표 온도 분포로 상열하한·수족냉증 등 기혈 순환 불균형 확인</p>
             </div>
           </div>
         </div>
@@ -790,7 +862,7 @@
           
           <div class="inline-flex p-1.5 bg-slate-200/80 rounded-2xl">
             <button id="tabYoutubeBtn" onclick="switchMediaTab('youtube')" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-white text-toss-black shadow-soft-sm flex items-center gap-2">
-              <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i>
+              <svg class="w-4 h-4 fill-current text-red-500" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               <span>유튜브 영상</span>
             </button>
             <button id="tabBlogBtn" onclick="switchMediaTab('blog')" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 text-slate-600 hover:text-toss-black flex items-center gap-2">
@@ -816,77 +888,179 @@
           <div id="blogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
         </div>
 
-      </div>
-    </section>
+        <!-- 언론 보도 -->
+        <div class="mt-20 pt-16 border-t border-slate-200/80">
 
-    <!-- ==================== PRESS / NEWS ==================== -->
-    <section id="press" class="py-28 sm:py-36 bg-white border-b border-slate-100">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div class="space-y-3">
-            <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-toss-bg px-3 py-1.5 rounded-lg border border-slate-200/60 shadow-soft-sm">Press &amp; Media</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-toss-black tracking-tight">언론보도</h2>
-            <p class="text-slate-500 text-sm max-w-xl">
-              해아림한의원 부산서면점과 맹아름 대표원장의 보도기사입니다. 새 기사가 나오면 자동으로 업데이트됩니다.
-            </p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div class="space-y-3">
+              <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-white px-3 py-1.5 rounded-lg border border-slate-200/60 shadow-soft-sm">In the Press</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-toss-black tracking-tight">언론에서 보는 맹아름 원장</h3>
+            </div>
+            <p class="text-slate-500 text-sm max-w-sm">대표원장이 인터뷰·기고한 기사입니다. 카드를 누르면 해당 매체의 원문으로 이동합니다.</p>
           </div>
 
-          <a href="news/" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-toss-black text-white text-xs font-bold hover:opacity-90 transition shadow-soft self-start md:self-auto">
-            <span>언론보도 전체보기</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
+          <div id="homeNewsList" data-news-limit="6" class="rounded-3xl border border-slate-100 shadow-soft overflow-hidden bg-white divide-y divide-slate-100">
+              <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vRlhwc2hVMk9PdE01M3JKYzl6ejBBdHBsdmVfOXN6SERzVUpWRDZJLWNaVk52WHhiM0EyZmlpY3l3ZGdvYjRTSUVIWkVTaUZXRjV4TklZWXhMNXNRYmVrWkxveTBfd29T?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.30</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">어린이동아</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.30</span>
+                    
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">틱장애 증상 악화시키는 자율신경실조증·강박증, 동반 증상 함께 살펴야</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE82MXJINEFSdGhnQnRxTHNGQTFzRHVLWEhRR3pScTJ3WkMzQnAwQ2drRjhhMzhVOHp1RmdYbW9jaF9OX2I0SG53MTVYUUFQVktUYjNzNXRSak80cWoxd1Rzb1lhQWxoakU?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.27</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">E동아</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.27</span>
+                    
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">공황장애·미주신경성실신 증상과 불면증, 수면 상태 함께 살펴야</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1ybzJqNVB2a2tsQ1RvZEs2Q1F6cW00NWs3QkNpTlA1c0NWYXZLVkVseTFBQkRIZ0djY2pjRmFwT181c2F0MlBaSFd3YUk3NnlFRVZXZnY5WG05LVpNOFV3M2QxNzdnS09aaC0xbQ?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.19</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">바이오타임즈</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.19</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">해아림 보도</span>
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">공황장애와 어지럼증 반복, 대인기피증·불면증 동반 여부도 살펴야</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1teFI2WG5wUm05Q0h0TWVwSE5SYnFIazRYV2ZiY3Y1OG9ZOG5Rek81YVljbkc0OUdGV2Frdy1ZNWF6cmoyelAzMTRWVVNNNWgzODA5NW1EcnRJaU11eDdYbnpjR2U?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.09.28</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">보건신문</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.09.28</span>
+                    
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">불면증 동반된 어지럼증·두통, 자율신경실조증 치료로 극복</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1MzB1Ujgwc09tdDFNTkFpcEhPQWN6aWZXNWMzbE8zMkpwZ3Y0OHBKeDdaR2ppVTZSd0dzTnItOWFLaUdSUmQ1MDZiNVgxdkVjUWhvd19GNHVXMnduVE1HNTZnMFhBdms?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.09.23</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">E동아</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.09.23</span>
+                    
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">어지럼증 반복- 공황장애일까 미주신경성실신일까, 자율신경계 이상 감별 치료 중요</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1DRXg0Q3dKZW5sOTRYUGh3Yi1VMWtZR2pvWUJIbXdDYzg4b21peFZ5RUVJUTdEUDNvcWI1VlVRODgxcUwybTBBODBfbFB2WEhGQXRka3ZpbFZma3JhUUlZcS1mQ1JBVVQ4QkNWdkFSenU0UQ?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition">
+                <span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.06.25</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-teal-700 tracking-tight">베이비뉴스</span>
+                    <span class="sm:hidden text-[11px] font-medium text-slate-400">2026.06.25</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">해아림 보도</span>
+                  </span>
+                  <span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">아이 틱장애에 ADHD가 함께 있으면 어떻게 해야 하나요? — 김대억 한의사 답변</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+          </div>
+
+          <div class="mt-6 grid sm:grid-cols-2 gap-3">
+            <a href="news/"
+               class="group w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-toss-black hover:bg-teal-800 text-white font-bold text-sm transition-colors duration-300">
+              <i data-lucide="newspaper" class="w-4 h-4"></i>
+              <span>보도기사 전체 보기</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition"></i>
+            </a>
+            <a href="https://search.naver.com/search.naver?ssc=tab.news.all&amp;where=news&amp;sm=tab_jum&amp;query=%EB%A7%B9%EC%95%84%EB%A6%84&amp;nso=so%3Add%2Cp%3Aall"
+               target="_blank" rel="noopener noreferrer"
+               class="group w-full flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white border border-slate-200/80 hover:border-teal-200 text-toss-black hover:text-teal-800 font-bold text-sm transition-colors duration-300">
+              <span>네이버 뉴스에서 ‘맹아름’ 기사 보기</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 transition"></i>
+            </a>
+          </div>
         </div>
 
-        <div id="homeNewsList" data-news-limit="6" class="rounded-3xl border border-slate-100 shadow-soft overflow-hidden bg-white divide-y divide-slate-100">
-          <!-- NEWS_LIST_START -->
-            <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5vRlhwc2hVMk9PdE01M3JKYzl6ejBBdHBsdmVfOXN6SERzVUpWRDZJLWNaVk52WHhiM0EyZmlpY3l3ZGdvYjRTSUVIWkVTaUZXRjV4TklZWXhMNXNRYmVrWkxveTBfd29T?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.30</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">어린이동아</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.30</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">틱장애 증상 악화시키는 자율신경실조증·강박증, 동반 증상 함께 살펴야</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE82MXJINEFSdGhnQnRxTHNGQTFzRHVLWEhRR3pScTJ3WkMzQnAwQ2drRjhhMzhVOHp1RmdYbW9jaF9OX2I0SG53MTVYUUFQVktUYjNzNXRSak80cWoxd1Rzb1lhQWxoakU?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.27</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">E동아</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.27</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">공황장애·미주신경성실신 증상과 불면증, 수면 상태 함께 살펴야</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1ybzJqNVB2a2tsQ1RvZEs2Q1F6cW00NWs3QkNpTlA1c0NWYXZLVkVseTFBQkRIZ0djY2pjRmFwT181c2F0MlBaSFd3YUk3NnlFRVZXZnY5WG05LVpNOFV3M2QxNzdnS09aaC0xbQ?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.10.19</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">바이오타임즈</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.10.19</span><span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">해아림 보도</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">공황장애와 어지럼증 반복, 대인기피증·불면증 동반 여부도 살펴야</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1teFI2WG5wUm05Q0h0TWVwSE5SYnFIazRYV2ZiY3Y1OG9ZOG5Rek81YVljbkc0OUdGV2Frdy1ZNWF6cmoyelAzMTRWVVNNNWgzODA5NW1EcnRJaU11eDdYbnpjR2U?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.09.28</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">보건신문</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.09.28</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">불면증 동반된 어지럼증·두통, 자율신경실조증 치료로 극복</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1MzB1Ujgwc09tdDFNTkFpcEhPQWN6aWZXNWMzbE8zMkpwZ3Y0OHBKeDdaR2ppVTZSd0dzTnItOWFLaUdSUmQ1MDZiNVgxdkVjUWhvd19GNHVXMnduVE1HNTZnMFhBdms?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.09.23</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">E동아</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.09.23</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">어지럼증 반복- 공황장애일까 미주신경성실신일까, 자율신경계 이상 감별 치료 중요</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1DRXg0Q3dKZW5sOTRYUGh3Yi1VMWtZR2pvWUJIbXdDYzg4b21peFZ5RUVJUTdEUDNvcWI1VlVRODgxcUwybTBBODBfbFB2WEhGQXRka3ZpbFZma3JhUUlZcS1mQ1JBVVQ4QkNWdkFSenU0UQ?oc=5" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 sm:gap-6 px-5 sm:px-8 py-5 hover:bg-toss-bg/70 transition"><span class="hidden sm:block w-[86px] shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400 tracking-tight">2026.06.25</span><span class="min-w-0 flex-1"><span class="flex items-center gap-2 mb-1.5"><span class="text-[11px] font-bold text-teal-700 tracking-tight">베이비뉴스</span><span class="sm:hidden text-[11px] font-medium text-slate-400">2026.06.25</span><span class="px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-100 text-[10px] font-extrabold tracking-tight">해아림 보도</span></span><span class="block font-bold text-toss-black text-[15px] sm:text-base leading-snug group-hover:text-teal-700 transition line-clamp-2">아이 틱장애에 ADHD가 함께 있으면 어떻게 해야 하나요? — 김대억 한의사 답변</span></span><svg class="w-4 h-4 shrink-0 text-slate-300 group-hover:text-teal-700 transition" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-            <!-- NEWS_LIST_END -->
+        <!-- 출간 도서 -->
+        <div class="mt-20 pt-16 border-t border-slate-200/80">
+
+          <div class="space-y-3 mb-10">
+            <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-white px-3 py-1.5 rounded-lg border border-slate-200/60 shadow-soft-sm">Books</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-toss-black tracking-tight">해아림한의원 원장단 출간 도서</h3>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-5">
+
+            <a href="https://www.yes24.com/product/goods/107874479" target="_blank" rel="noopener noreferrer"
+               class="group bg-white rounded-3xl border border-slate-100 shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-300 p-7 sm:p-8 flex items-start gap-6">
+              <img src="assets/book_tic.jpg" alt="토닥토닥 틱장애 표지" loading="lazy"
+                   class="w-24 sm:w-28 shrink-0 rounded-xl border border-slate-200/70 shadow-soft-sm" />
+              <span class="flex flex-col gap-2.5 min-w-0">
+                <span class="self-start text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-lg">해아림한의원 네트워크 원장단 저</span>
+                <span class="font-black text-toss-black text-lg sm:text-xl tracking-tight font-display group-hover:text-teal-700 transition">토닥토닥 틱장애</span>
+                <span class="text-slate-500 text-sm leading-relaxed">ADHD·틱장애 치료 및 관리 지침서</span>
+                <span class="mt-2 self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 group-hover:bg-toss-black text-white font-bold text-xs sm:text-sm transition-colors duration-300">
+                  <span>도서 자세히 보기</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition"></i>
+                </span>
+              </span>
+            </a>
+
+            <a href="https://www.yes24.com/product/goods/125085312" target="_blank" rel="noopener noreferrer"
+               class="group bg-white rounded-3xl border border-slate-100 shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-300 p-7 sm:p-8 flex items-start gap-6">
+              <img src="assets/book_panic.jpg" alt="걱정마 공황장애 표지" loading="lazy"
+                   class="w-24 sm:w-28 shrink-0 rounded-xl border border-slate-200/70 shadow-soft-sm" />
+              <span class="flex flex-col gap-2.5 min-w-0">
+                <span class="self-start text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-lg">해아림한의원 네트워크 원장단 저</span>
+                <span class="font-black text-toss-black text-lg sm:text-xl tracking-tight font-display group-hover:text-teal-700 transition">걱정마 공황장애</span>
+                <span class="text-slate-500 text-sm leading-relaxed">불안장애·자율신경실조증·공황장애 치료 및 관리 지침서</span>
+                <span class="mt-2 self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-700 group-hover:bg-toss-black text-white font-bold text-xs sm:text-sm transition-colors duration-300">
+                  <span>도서 자세히 보기</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition"></i>
+                </span>
+              </span>
+            </a>
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ==================== DIRECTOR COLUMN ==================== -->
-    <section id="column" class="py-28 sm:py-36 bg-toss-bg border-t border-slate-100">
+    <!-- ==================== DIRECTOR'S COLUMN ==================== -->
+    <section id="column" class="py-28 sm:py-36 bg-white border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div class="space-y-3">
-            <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-white px-3 py-1.5 rounded-lg border border-slate-200/60 shadow-soft-sm">Director&#39;s Column</span>
+            <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-toss-bg px-3 py-1.5 rounded-lg border border-slate-200/60 shadow-soft-sm">Director&#39;s Column</span>
             <h2 class="text-3xl sm:text-4xl font-black text-toss-black tracking-tight">원장 칼럼</h2>
-            <p class="text-slate-500 text-sm max-w-xl">
-              맹아름 대표원장이 직접 쓰고 검수한 글만 올립니다.
-            </p>
+            <p class="text-slate-500 text-sm sm:text-base max-w-xl leading-relaxed">맹아름 대표원장이 직접 쓰고 검수한 글만 올립니다. 검수를 마친 칼럼부터 순차적으로 공개됩니다.</p>
           </div>
-
-          <a href="column/" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-toss-black border border-slate-200 text-xs font-bold hover:border-teal-200 hover:text-teal-700 transition shadow-soft-sm self-start md:self-auto">
-            <span>칼럼 전체보기</span>
+          <a href="column/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-toss-black hover:bg-teal-800 text-white text-sm font-bold transition shadow-soft self-start md:self-auto">
+            <span>원장 칼럼 전체 보기</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
 
         <div id="homeColumnList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- COLUMN_LIST_START -->
-          <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-3xl border border-slate-100 shadow-soft px-6 py-12 sm:px-10 sm:py-14 text-center" data-column-empty>
-            <div class="w-14 h-14 mx-auto mb-6 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center">
-              <i data-lucide="pen-line" class="w-6 h-6 text-teal-700"></i>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <div class="bg-toss-bg rounded-3xl border border-slate-100 shadow-soft px-6 py-12 sm:px-10 sm:py-14 text-center">
+              <div class="w-14 h-14 mx-auto mb-6 rounded-2xl bg-white border border-teal-100 flex items-center justify-center">
+                <i data-lucide="pen-line" class="w-6 h-6 text-teal-700"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-toss-black tracking-tight mb-3">원장 칼럼을 준비하고 있습니다</h3>
+              <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">대표원장의 검수·승인을 마친 칼럼만 이곳에 올라갑니다.<br class="hidden sm:block" />새 글은 검수를 거쳐 순차적으로 공개됩니다.</p>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-toss-black tracking-tight mb-3">원장 칼럼을 준비하고 있습니다</h3>
-            <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-              맹아름 대표원장이 직접 집필·검수한 칼럼이 순차적으로 올라갑니다.
-            </p>
-            <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-7 px-5 py-3 rounded-2xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition shadow-soft-sm">
-              <span>네이버 블로그에서 먼저 보기</span>
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-            </a>
           </div>
-          <!-- COLUMN_LIST_END -->
         </div>
 
       </div>
@@ -897,21 +1071,21 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         
         <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span class="text-emerald-700 font-bold tracking-tight text-xs uppercase bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">NAVER MAP & LOCATION</span>
+          <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-100">MAP & LOCATION</span>
           <h2 class="text-3xl sm:text-4xl font-black text-toss-black tracking-tight">진료시간 및 오시는 길</h2>
-          <p class="text-slate-500 text-sm sm:text-base">부산 지하철 1·2호선 서면역 인근! 아래 네이버 지도 화면에서 확대·축소 및 실시간 길찾기가 가능합니다.</p>
+          <p class="text-slate-500 text-sm sm:text-base">지하철 1·2호선 서면역 인근! 아래 지도를 누르면 네이버 지도에서 확대·축소 및 실시간 길찾기가 가능합니다.</p>
         </div>
 
         <!-- Integrated Map Canvas -->
         <div class="mb-14 rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft-lg bg-white">
           
-          <div class="bg-[#03C75A] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-toss-black text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-md bg-white text-[#03C75A] font-black text-xs flex items-center justify-center shadow-sm">N</span>
-              <span class="font-extrabold text-sm tracking-tight">NAVER 지도</span>
-              <span class="text-xs text-emerald-100 font-medium hidden sm:inline">| 해아림한의원 부산서면점</span>
+              <span class="w-6 h-6 rounded-md bg-white text-toss-primary flex items-center justify-center shadow-sm"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i></span>
+              <span class="font-extrabold text-sm tracking-tight">오시는 길 지도</span>
+              <span class="text-xs text-slate-300 font-medium hidden sm:inline">| 해아림한의원 부산서면점</span>
             </div>
-            <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-black/20 hover:bg-black/30 rounded-lg text-xs font-semibold transition flex items-center gap-1">
+            <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-black/20 hover:bg-black/30 rounded-lg text-xs font-semibold transition flex items-center gap-1">
               <span>네이버 지도 앱에서 열기</span>
               <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
@@ -921,7 +1095,7 @@
             
             <div class="lg:col-span-4 p-8 sm:p-10 flex flex-col justify-between space-y-8 bg-toss-black text-white z-10">
               <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold mb-4">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                   서면역 인근 · 서면로 51 대성빌딩 9층
                 </div>
@@ -929,40 +1103,40 @@
                   해아림한의원 부산서면점
                 </h3>
                 <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
-                  <strong>주소:</strong> 부산시 진구 서면로51<br/>
+                  <strong>주소:</strong> 부산시 부산진구 서면로 51<br/>
                   (대성빌딩 9층)<br/>
-                  <span class="text-emerald-400 font-bold mt-1.5 inline-block">1·2호선 서면역 인근 </span>
+                  <span class="text-teal-400 font-bold mt-1.5 inline-block">1·2호선 서면역 인근 (부암역·전포역 이용 가능)</span>
                 </p>
               </div>
 
               <div class="space-y-4 text-sm sm:text-[15px] text-slate-200 border-t border-white/10 pt-6">
-                <a href="tel:051-807-1075" class="flex items-center gap-3.5 p-3.5 -mx-2 rounded-2xl bg-white/5 hover:bg-emerald-500/10 transition border border-white/10 hover:border-emerald-500/30 group">
-                  <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                <a href="tel:051-807-1075" class="flex items-center gap-3.5 p-3.5 -mx-2 rounded-2xl bg-white/5 hover:bg-teal-500/10 transition border border-white/10 hover:border-teal-500/30 group">
+                  <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
                     <i data-lucide="phone-call" class="w-5 h-5"></i>
                   </div>
                   <div class="flex-1 min-w-0">
                     <span class="text-xs text-slate-400 font-medium block">대표전화 (누르면 바로 연결)</span>
-                    <span class="text-white font-black text-xl sm:text-2xl tracking-tight group-hover:text-emerald-300 transition">051-807-1075</span>
+                    <span class="text-white font-black text-xl sm:text-2xl tracking-tight group-hover:text-teal-300 transition">051-807-1075</span>
                   </div>
-                  <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition shrink-0"></i>
+                  <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition shrink-0"></i>
                 </a>
                 <div class="flex items-center gap-3">
-                  <i data-lucide="car" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                  <span class="leading-snug">건물 지하 자주식 주차장 (진료 시 1시간 무료)</span>
+                  <i data-lucide="car" class="w-5 h-5 text-teal-400 shrink-0"></i>
+                  <span class="leading-snug">서면 황제주차장 이용 (부산진구 부전로 34)</span>
                 </div>
                 <div class="flex items-center gap-3">
-                  <i data-lucide="clock" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                  <span class="leading-snug text-emerald-300 font-bold">수요일 저녁 9시까지 야간 진료 / 토요일 오후 4시까지 진료</span>
+                  <i data-lucide="clock" class="w-5 h-5 text-teal-400 shrink-0"></i>
+                  <span class="leading-snug text-teal-300 font-bold">수요일 야간 9시까지 진료 / 토·공휴일 진료 (목·일 휴진)</span>
                 </div>
               </div>
 
               <div class="pt-2 flex flex-col gap-2.5">
-                <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 bg-[#03C75A] hover:bg-[#02b351] text-white font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-soft-sm">
+                <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 bg-[#03C75A] hover:bg-[#02b351] text-white font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-soft-sm">
                   <span class="font-black text-base">N</span>
                   <span>네이버 지도로 빠른 길찾기</span>
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </a>
-                <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao hover:opacity-95 text-slate-900 font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao hover:opacity-95 text-slate-900 font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
                   <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
                   <span>카카오톡으로 위치·주차 문의</span>
                 </a>
@@ -970,21 +1144,25 @@
             </div>
 
             <div class="lg:col-span-8 relative min-h-[460px] lg:min-h-full bg-slate-100 group overflow-hidden rounded-r-3xl">
-              <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="block w-full h-full relative cursor-pointer" title="클릭 시 네이버 지도로 이동합니다">
+              <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="block w-full h-full relative cursor-pointer" title="클릭 시 네이버 지도로 이동합니다">
                 <img 
                   src="assets/map_location.png" 
-                  alt="해아림한의원 부산서면점 오시는 길 지도 (서면역 인근 대성빌딩 9층)" 
+                  alt="해아림한의원 부산서면점 오시는 길 지도 (서면역 인근)" 
                   class="w-full h-full min-h-[460px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                 />
                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition duration-300"></div>
               </a>
+
+              <div class="absolute top-3 left-3 z-10 bg-white/85 backdrop-blur px-2.5 py-1 rounded-lg text-[10px] font-medium text-slate-500">
+                지도 데이터 © OpenStreetMap contributors
+              </div>
               
               <div class="absolute bottom-4 left-4 z-10 bg-white/95 backdrop-blur px-4 py-2.5 rounded-2xl border border-slate-200 shadow-soft flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-800">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>해아림한의원 부산서면점 (서면로 51 대성빌딩 9층)</span>
               </div>
 
-              <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 z-10 bg-[#03C75A] hover:bg-[#02b351] text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-soft transition flex items-center gap-1.5">
+              <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="absolute bottom-4 right-4 z-10 bg-[#03C75A] hover:bg-[#02b351] text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-soft transition flex items-center gap-1.5">
                 <span>네이버 지도로 크게보기</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
@@ -1010,7 +1188,8 @@
                     <th class="py-2.5 px-1 border border-slate-200">월·화·금</th>
                     <th class="py-2.5 px-1 border border-slate-200 text-teal-800 font-extrabold bg-teal-50/50">수요일(야간)</th>
                     <th class="py-2.5 px-1 border border-slate-200">토요일</th>
-                    <th class="py-2.5 px-1 border border-slate-200 text-rose-500">목·일·공휴일</th>
+                    <th class="py-2.5 px-1 border border-slate-200">공휴일</th>
+                    <th class="py-2.5 px-1 border border-slate-200 text-slate-400">목·일요일</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200 text-slate-600">
@@ -1019,18 +1198,20 @@
                     <td class="py-2.5 border border-slate-200">10:00~13:00</td>
                     <td class="py-2.5 border border-slate-200">10:00~13:00</td>
                     <td class="py-2.5 border border-slate-200">10:00~16:00</td>
-                    <td rowspan="3" class="py-2.5 bg-rose-50 text-rose-600 font-bold border border-slate-200">휴진</td>
+                    <td class="py-2.5 border border-slate-200">10:00~14:00</td>
+                    <td rowspan="3" class="py-2.5 bg-slate-100 text-slate-500 font-bold border border-slate-200">휴진</td>
                   </tr>
                   <tr>
                     <td class="py-2.5 font-bold bg-slate-50 border border-slate-200">오후</td>
                     <td class="py-2.5 border border-slate-200">14:00~19:00</td>
                     <td class="py-2.5 border border-slate-200 font-bold text-teal-700 bg-teal-50/30">14:00~21:00</td>
                     <td class="py-2.5 border border-slate-200 font-bold">~16:00 마감</td>
+                    <td class="py-2.5 border border-slate-200 font-bold">~14:00 마감</td>
                   </tr>
                   <tr class="bg-slate-50/50 text-[11px] sm:text-xs text-slate-500">
                     <td class="py-2 font-bold border border-slate-200">점심</td>
                     <td colspan="2" class="py-2 border border-slate-200">13:00 ~ 14:00</td>
-                    <td class="py-2 border border-slate-200 text-teal-700 font-medium">점심시간 없이 진료</td>
+                    <td colspan="2" class="py-2 border border-slate-200 text-teal-700 font-medium">점심시간 없이 진료</td>
                   </tr>
                 </tbody>
               </table>
@@ -1038,7 +1219,7 @@
 
             <div class="p-4 rounded-2xl bg-teal-50 text-xs sm:text-sm text-teal-900 leading-relaxed flex items-center justify-between gap-3">
               <div>
-                <strong>사전 예약제:</strong> 대기시간을 줄이고 충분한 1:1 상담을 위해 사전 예약제로 운영됩니다.
+                <strong>사전 예약제:</strong> 초진은 검사·상담까지 90~120분이 소요됩니다. 시간 여유를 두고 예약해 주세요.
               </div>
               <a href="tel:051-807-1075" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl shrink-0 shadow-soft-sm transition">
                 <i data-lucide="phone" class="w-3.5 h-3.5"></i>
@@ -1106,6 +1287,60 @@
 
       </div>
     </section>
+
+    <!-- ==================== CLINIC TOUR (둘러보기) ==================== -->
+    <section id="tour" class="py-28 sm:py-36 bg-toss-bg border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <span class="text-teal-700 font-bold tracking-tight text-xs uppercase bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-100">CLINIC TOUR</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-toss-black tracking-tight">둘러보기</h2>
+          <p class="text-slate-500 text-sm sm:text-base">편안한 진료를 위해 설계된 해아림한의원 부산서면점 내부를 미리 만나보세요.</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-slate-200/80 shadow-soft-lg bg-white">
+
+          <div class="relative bg-slate-100 overflow-hidden">
+            <div id="tourTrack" class="flex transition-transform duration-500 ease-out"></div>
+
+            <button onclick="moveTour(-1)" aria-label="이전 사진" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white border border-slate-200 shadow-soft flex items-center justify-center text-slate-700 transition">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button onclick="moveTour(1)" aria-label="다음 사진" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white border border-slate-200 shadow-soft flex items-center justify-center text-slate-700 transition">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="px-6 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+            <div id="tourCaption" class="text-sm sm:text-base font-bold text-toss-black text-center sm:text-left"></div>
+            <div id="tourDots" class="flex items-center gap-2 shrink-0"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 전국네트워크 바로가기 ==================== -->
+    <section class="pb-24 sm:pb-32 bg-toss-bg">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <a href="https://healim.com" target="_blank" rel="noopener noreferrer"
+           class="group relative block max-w-3xl mx-auto overflow-hidden rounded-[28px] bg-gradient-to-br from-slate-900 via-toss-black to-slate-950 shadow-soft-lg hover:-translate-y-1 transition-all duration-300">
+          <span aria-hidden="true" class="pointer-events-none absolute -top-20 -left-16 w-52 h-52 rounded-full border border-amber-500/25"></span>
+          <span aria-hidden="true" class="pointer-events-none absolute -bottom-24 -right-14 w-60 h-60 rounded-full border border-amber-500/20"></span>
+          <div class="relative px-7 sm:px-12 py-11 sm:py-14 flex flex-col items-center text-center">
+            <img src="assets/logo.png" alt="해아림한의원"
+                 class="w-16 h-16 sm:w-20 sm:h-20 object-contain bg-white rounded-2xl p-2 shadow-soft mb-5 shrink-0" />
+            <p class="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-amber-400 mb-2">마음까지 헤아리는</p>
+            <p class="font-display text-xl sm:text-3xl font-black text-white tracking-tight mb-8">해아림한의원 전국네트워크</p>
+            <span class="inline-flex items-center gap-2.5 bg-white text-toss-black font-extrabold text-sm sm:text-base px-7 sm:px-10 py-4 rounded-2xl shadow-soft group-hover:shadow-soft-lg transition">
+              <span>해아림한의원 전국네트워크 홈페이지 바로가기</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-amber-700 group-hover:translate-x-1 transition shrink-0"></i>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== FOOTER ==================== -->
@@ -1114,13 +1349,11 @@
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-8">
         
         <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 38 65 C 20 62 18 36 44 26 C 74 15 104 32 101 64 C 98 88 72 102 56 94 C 47 89 48 76 59 74 C 70 72 82 66 81 53 C 80 40 64 34 50 40 C 37 45 36 58 48 64 C 54 67 52 75 44 75 C 40 75 35 70 38 65 Z" fill="url(#healimGrad)" />
-            <circle cx="61" cy="57" r="8.5" fill="#F59E0B" />
-          </svg>
+          <img src="assets/logo.png" alt="해아림한의원 로고"
+               class="w-10 h-10 shrink-0 object-contain bg-white rounded-lg p-0.5" />
           <div>
             <div class="text-[10px] text-slate-400 leading-none">마음까지 헤아리는</div>
-            <div class="text-base font-extrabold text-white tracking-tight">해아림한의원 부산서면점</div>
+            <div class="text-base font-extrabold text-white tracking-tight font-display">해아림한의원 부산서면점</div>
           </div>
         </div>
 
@@ -1129,26 +1362,27 @@
             <i data-lucide="lock" class="w-3.5 h-3.5"></i>
             원내 예약관리
           </button>
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버예약</a>
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">카카오톡</a>
-          <a href="https://www.youtube.com/channel/UCAW0RqLUlt7OUr6p1FLfDvg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">유튜브</a>
-          <a href="https://www.instagram.com/hearimay/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">인스타그램</a>
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버예약</a>
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">카카오톡</a>
+          <a href="https://www.youtube.com/@healimtv" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">유튜브</a>
           <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버블로그</a>
-          <a href="https://cafe.naver.com/sasave1" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버카페</a>
-          <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">오시는길</a>
+          <a href="https://cafe.naver.com/healim0071" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버카페</a>
+          <a href="news/" class="hover:text-white transition">언론보도</a>
+          <a href="column/" class="hover:text-white transition">원장 칼럼</a>
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">오시는길</a>
         </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4 leading-relaxed">
         <div>
           <p>상호명: 해아림한의원 부산서면점 | 대표원장: 맹아름</p>
-          <p>주소: 부산시 진구 서면로51, 대성빌딩9층</p>
+          <p>주소: 부산시 부산진구 서면로 51 (대성빌딩 9층)</p>
           <p>의료기관 등록 및 사업자 정보는 원내 비치 기준을 준수합니다.</p>
         </div>
         <div class="md:text-right">
           <p>대표전화: <a href="tel:051-807-1075" class="font-bold text-white hover:text-emerald-400 underline transition">051-807-1075</a></p>
-          <p>진료시간: 월·화·금 10:00~19:00 / 수(야간) 10:00~21:00 / 토 10:00~16:00 (목·일요일·공휴일 휴진)</p>
-          <p class="mt-2 text-slate-500">© 2026 Healim Korean Medicine Clinic Anyang. All rights reserved.</p>
+          <p>진료시간: 월·화·금 10:00~19:00 / 수 10:00~21:00(야간) / 토 10:00~16:00 / 공휴일 10:00~14:00 (목·일 휴진)</p>
+          <p class="mt-2 text-slate-500">© 2026 Healim Korean Medicine Clinic Busan Seomyeon. All rights reserved.</p>
         </div>
       </div>
 
@@ -1353,7 +1587,7 @@
   <aside class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-2 drop-shadow-xl" aria-label="빠른 바로가기 배너">
     
     <!-- 1. 네이버예약 -->
-    <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="네이버 예약">
+    <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="네이버 예약">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#03C75A] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
@@ -1364,18 +1598,18 @@
     </a>
 
     <!-- 2. 카톡상담 -->
-    <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="카카오톡 1:1 상담">
+    <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="카카오톡 1:1 상담">
       <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FEE500] flex items-center justify-center shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-[#391B1B]" viewBox="0 0 24 24">
           <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
         </svg>
-        <span class="absolute -bottom-1 -right-1 bg-[#105652] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none shadow-sm">365일</span>
+        <span class="absolute -bottom-1 -right-1 bg-[#1659BB] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none shadow-sm">365일</span>
       </div>
       <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight group-hover:text-amber-600 transition">카톡상담</span>
     </a>
 
     <!-- 3. 유튜브 -->
-    <a href="https://www.youtube.com/channel/UCAW0RqLUlt7OUr6p1FLfDvg" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 유튜브 채널">
+    <a href="https://www.youtube.com/@healimtv" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림TV 알쓸한상">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FF0000] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
           <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
@@ -1385,14 +1619,14 @@
     </a>
 
     <!-- 4. 인스타그램 -->
-    <a href="https://www.instagram.com/hearimay/" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="공식 인스타그램">
-      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft flex flex-col items-center justify-center w-[72px] sm:w-[76px]">
+      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-sm">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
         </svg>
       </div>
-      <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight group-hover:text-[#dc2743] transition">인스타그램</span>
-    </a>
+      <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight">인스타그램</span>
+    </div>
 
     <!-- 5. 네이버 블로그 -->
     <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 네이버 블로그">
@@ -1405,7 +1639,7 @@
     </a>
 
     <!-- 6. 네이버 카페 -->
-    <a href="https://cafe.naver.com/sasave1" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 공식 카페">
+    <a href="https://cafe.naver.com/healim0071" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 공식 카페">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#03C75A] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
           <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
@@ -1427,7 +1661,7 @@
 
   <!-- ==================== MOBILE FLOATING QUICK BAR ==================== -->
   <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-slate-200/80 px-4 py-3 flex items-center gap-2.5 shadow-soft-lg">
-    <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-kakao text-slate-950 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft-sm">
+    <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-kakao text-slate-950 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft-sm">
       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
       카톡상담
     </a>
@@ -1435,7 +1669,7 @@
       <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-700"></i>
       전화상담
     </a>
-    <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-naver text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft">
+    <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-naver text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft">
       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
       네이버예약
     </a>
@@ -1496,7 +1730,6 @@
               <option value="오전 (10:00 - 13:00)">오전 (10:00 - 13:00)</option>
               <option value="오후 (14:00 - 19:00)">오후 (14:00 - 19:00)</option>
               <option value="수요일 야간 (19:00 - 21:00)">수요일 야간 (19:00 - 21:00)</option>
-              <option value="토요일 (10:00 - 16:00)">토요일 (10:00 - 16:00)</option>
             </select>
           </div>
         </div>
@@ -1822,11 +2055,11 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row gap-3">
-            <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 bg-toss-naver hover:opacity-95 text-white font-bold rounded-2xl text-xs sm:text-sm transition shadow-soft flex items-center justify-center gap-2">
+            <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 bg-toss-naver hover:opacity-95 text-white font-bold rounded-2xl text-xs sm:text-sm transition shadow-soft flex items-center justify-center gap-2">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
               네이버 예약하기
             </a>
-            <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 bg-toss-kakao hover:opacity-95 text-slate-950 font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+            <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 bg-toss-kakao hover:opacity-95 text-slate-950 font-bold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
               카톡 실시간 문의
             </a>
@@ -2139,32 +2372,42 @@
       document.body.removeChild(link);
     }
 
-    // 10. RSS 데이터 비동기 로드
-    const YOUTUBE_CHANNEL_ID = 'UCAW0RqLUlt7OUr6p1FLfDvg';
-    const YOUTUBE_RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+    // 10. 미디어 데이터
+    const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@healimtv';
     const BLOG_RSS_URL = `https://rss.blog.naver.com/healimsm.xml`;
 
-    async function loadYouTubeMedia() {
+    // 미디어 섹션에 노출할 영상. 순서·개수는 이 배열만 고치면 된다.
+    // guid 의 'video:' 뒤쪽이 유튜브 영상 ID 이고, 썸네일은 ID 로 자동 생성된다.
+    const FEATURED_VIDEOS = [
+      {
+        guid: 'yt:video:uultM9IKSWI',
+        title: "우울증 치료 한의원에서는 어떻게? - 우울증 극복하려면, '이것'은 무조건 해주세요!",
+        pubDate: '해아림TV'
+      },
+      {
+        guid: 'yt:video:tpMP3jj4-0c',
+        title: '혹시 내가 우울증? 무기력? 놓치면 안 되는 내 몸에서 보내는 우울증 신호',
+        pubDate: '해아림TV'
+      },
+      {
+        guid: 'yt:video:Ryj900Fp7T8',
+        title: '수험생 보약 왜 필요한가? (최상의 컨디션으로 시험 보고 싶다면!)',
+        pubDate: '해아림TV'
+      },
+      {
+        guid: 'yt:video:ZfXZlO6V0cM',
+        title: '수험생 집중력 저하 원인 & 해결 필수템 — 총명탕, 경옥고, 공진단 어떤 걸로?',
+        pubDate: '해아림TV'
+      }
+    ];
+
+    function loadYouTubeMedia() {
       const loading = document.getElementById('youtubeLoading');
       const grid = document.getElementById('youtubeGrid');
-      
-      try {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(YOUTUBE_RSS_URL)}`;
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-          renderYouTubeCards(data.items.slice(0, 6));
-        } else {
-          renderFallbackYouTube();
-        }
-      } catch (err) {
-        renderFallbackYouTube();
-      } finally {
-        loading.classList.add('hidden');
-        grid.classList.remove('hidden');
-        lucide.createIcons();
-      }
+      renderYouTubeCards(FEATURED_VIDEOS);
+      loading.classList.add('hidden');
+      grid.classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function renderYouTubeCards(items) {
@@ -2209,18 +2452,9 @@
       }).join('');
     }
 
-    function renderFallbackYouTube() {
-      const grid = document.getElementById('youtubeGrid');
-      grid.innerHTML = `
-        <a href="https://www.youtube.com/channel/UCAW0RqLUlt7OUr6p1FLfDvg" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 lg:col-span-3 group bg-white rounded-3xl p-10 sm:p-12 border border-slate-100 shadow-soft hover:shadow-soft-lg transition-all duration-300 flex flex-col items-center justify-center text-center gap-4">
-          <span class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
-            <i data-lucide="youtube" class="w-7 h-7"></i>
-          </span>
-          <span class="text-base font-bold text-toss-black">해아림 공식 유튜브 채널에서 영상을 확인하실 수 있습니다</span>
-          <span class="text-xs text-slate-500">채널 바로가기</span>
-        </a>
-      `;
-    }
+
+
+
 
     async function loadBlogMedia() {
       const loading = document.getElementById('blogLoading');
@@ -2246,22 +2480,22 @@
     }
 
     function stripHtml(html) {
-      // DOMParser 는 이미지를 불러오지 않으므로 본문 텍스트만 안전하게 뽑습니다.
-      const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
-      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      const tmp = document.createElement('DIV');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
     }
 
     function renderBlogCards(items) {
       const grid = document.getElementById('blogGrid');
       grid.innerHTML = items.map(item => {
         const snippet = stripHtml(item.description || item.content || '').substring(0, 105) + '...';
-        const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '해아림 칼럼';
+        const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '';
 
         return `
           <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-3xl p-8 border border-slate-100 shadow-soft hover:shadow-soft-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
-                <span class="font-bold text-teal-700 tracking-tight">해아림 공식 칼럼</span>
+                <span class="font-bold text-teal-700 tracking-tight">네이버 블로그</span>
                 <span>${pubDate}</span>
               </div>
               <h4 class="font-bold text-toss-black text-base leading-snug group-hover:text-teal-700 transition mb-3 line-clamp-2">
@@ -2280,18 +2514,73 @@
       }).join('');
     }
 
+    // 글 목록을 불러오지 못했을 때 — 없는 글을 만들어 보여주지 않고 블로그로 안내한다.
     function renderFallbackBlog() {
       const grid = document.getElementById('blogGrid');
+      grid.className = 'grid grid-cols-1 gap-6';
       grid.innerHTML = `
-        <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 lg:col-span-3 group bg-white rounded-3xl p-10 sm:p-12 border border-slate-100 shadow-soft hover:shadow-soft-lg transition-all duration-300 flex flex-col items-center justify-center text-center gap-4">
-          <span class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center">
-            <i data-lucide="book-open" class="w-7 h-7"></i>
-          </span>
-          <span class="text-base font-bold text-toss-black">해아림 네이버 블로그에서 진료 이야기를 이어서 보실 수 있습니다</span>
-          <span class="text-xs text-slate-500">블로그 바로가기</span>
-        </a>
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-soft p-10 sm:p-12 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center mx-auto mb-5">
+            <i data-lucide="book-open" class="w-6 h-6 text-teal-700"></i>
+          </div>
+          <h4 class="font-bold text-toss-black text-lg mb-2">블로그 글 목록을 불러오지 못했습니다</h4>
+          <p class="text-sm text-slate-500 leading-relaxed mb-7">
+            네트워크 상태에 따라 목록이 표시되지 않을 수 있습니다.<br class="hidden sm:block" />
+            아래 버튼으로 해아림한의원 부산서면점 블로그를 바로 확인하실 수 있습니다.
+          </p>
+          <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-toss-naver text-white font-bold text-sm px-6 py-3.5 rounded-xl hover:brightness-95 transition">
+            <span>네이버 블로그 바로가기</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
       `;
     }
+
+
+    // 8. 둘러보기 캐러셀 (사진 추가/교체는 아래 배열만 수정)
+    const TOUR_SLIDES = [
+      { src: 'assets/tour_01_treatment_room.jpg', caption: '개인치료실' },
+      { src: 'assets/tour_02_consult_hall.jpg',   caption: '진료실 복도' },
+      { src: 'assets/tour_03_lounge.jpg',         caption: '접수데스크 · 대기실' },
+      { src: 'assets/tour_04_exam_room.jpg',      caption: '검사실' },
+      { src: 'assets/tour_05_consult_room.jpg',   caption: '초진상담' },
+      { src: 'assets/tour_07_preexam_room.jpg',   caption: '예진실' },
+      { src: 'assets/tour_08_chuna_room.jpg',     caption: '추나실 · 개인맞춤치료' },
+    ];
+    let tourIndex = 0;
+
+    function initTour() {
+      const track = document.getElementById('tourTrack');
+      if (!track) return;
+      track.innerHTML = TOUR_SLIDES.map((s) => `
+        <div class="w-full shrink-0">
+          <img src="${s.src}" alt="해아림한의원 부산서면점 ${s.caption}" loading="lazy"
+               onerror="this.onerror=null; this.replaceWith(makePhotoPlaceholder('${s.caption}', '${s.src}', 'w-full aspect-[3/2]'));"
+               class="w-full aspect-[3/2] object-cover object-center" />
+        </div>
+      `).join('');
+      document.getElementById('tourDots').innerHTML = TOUR_SLIDES.map((_, i) => `
+        <button onclick="goTour(${i})" aria-label="${i + 1}번째 사진" data-tour-dot="${i}"
+                class="w-2.5 h-2.5 rounded-full transition"></button>
+      `).join('');
+      goTour(0);
+    }
+
+    function goTour(i) {
+      const total = TOUR_SLIDES.length;
+      tourIndex = (i + total) % total;
+      document.getElementById('tourTrack').style.transform = `translateX(-${tourIndex * 100}%)`;
+      document.getElementById('tourCaption').textContent = `${String(tourIndex + 1).padStart(2, "0")}. ${TOUR_SLIDES[tourIndex].caption}`;
+      document.querySelectorAll('[data-tour-dot]').forEach((dot, idx) => {
+        dot.className = idx === tourIndex
+          ? 'w-2.5 h-2.5 rounded-full transition bg-teal-700 scale-125'
+          : 'w-2.5 h-2.5 rounded-full transition bg-slate-300 hover:bg-slate-400';
+      });
+    }
+
+    function moveTour(step) { goTour(tourIndex + step); }
+
 
     // 초기 실행
     window.addEventListener('DOMContentLoaded', () => {
@@ -2299,6 +2588,8 @@
       updateAdminBadge();
       loadYouTubeMedia();
       loadBlogMedia();
+      initTour();
+      lucide.createIcons();
     });
   </script>
 </body>

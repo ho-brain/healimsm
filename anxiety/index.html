@@ -9,8 +9,48 @@
   <link rel="canonical" href="https://healimsm.com/anxiety/">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
+  <style>
+    /* 사이트 전체는 Pretendard(고딕)로 단정하게 간다.
+       고운돋움은 '원장이 직접 하는 이야기'(인사말 본문)에만 .font-voice 로 쓴다.
+       고운돋움은 굵기 400 하나뿐이라 넓게 쓰면 글자에 힘이 없어진다. */
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      letter-spacing: -0.03em;
+    }
+    h1 { letter-spacing: -0.04em; }
+
+    /* 원장이 직접 하는 이야기 — 사람 목소리에 가까운 고운돋움 */
+    .font-voice, .font-voice p, .font-voice strong {
+      font-family: 'Gowun Dodum', 'Pretendard', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#16233F)과 같은 색으로 사람 눈에 보이지 않게 하고,
+       레이아웃 자리도 차지하지 않도록 높이를 0으로 둔다 (검색 크롤링용 링크) */
+    .footer-link-map { height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+    .footer-link-map a { color: #16233F; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
+    .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #16233F; text-decoration: none; }
+  </style>
+
   <!-- Pretendard Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- 고운돋움 (Gowun Dodum) — 본문용. 굵기 400 단일 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
+  <!-- 이미지 대체 박스 헬퍼 (본문 파싱 전에 정의되어야 onerror 에서 사용 가능) -->
+  <script>
+    // 사진 파일이 아직 없을 때 표시할 대체 박스
+    function makePhotoPlaceholder(label, path, sizeClass) {
+      const box = document.createElement('div');
+      box.className = sizeClass + ' bg-slate-100 border border-dashed border-slate-300 flex flex-col items-center justify-center gap-1.5 text-center px-4';
+      box.innerHTML =
+        '<span class="text-sm font-bold text-slate-500">' + label + '</span>' +
+        '<span class="text-[11px] text-slate-400 font-mono break-all">' + path + '</span>' +
+        '<span class="text-[11px] text-slate-400">이미지 파일을 추가해 주세요</span>';
+      return box;
+    }
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,6 +60,7 @@
         extend: {
           fontFamily: {
             sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            display: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
           },
           letterSpacing: {
             tighter: '-0.03em',
@@ -27,22 +68,47 @@
             normal: '-0.01em',
           },
           colors: {
+            // 클리어 블루(주조·질환) — 지정색 #1D6FE0 을 500 에 둔다. 기존 teal 자리
+            teal: {
+              50:'#F1F6FE', 100:'#DEEBFC', 200:'#BFD8F9', 300:'#93BDF4', 400:'#5E99EC',
+              500:'#1D6FE0', 600:'#1659BB', 700:'#154A97', 800:'#163F7B', 900:'#152F58', 950:'#0E1C33'
+            },
+            // 딥 포레스트(검사·진단) — 카키보다 푸른 기가 돌아 구분된다. 기존 emerald 자리
+            emerald: {
+              50:'#EEF6F1', 100:'#D9EADF', 200:'#B2D3C0', 300:'#84B69B', 400:'#5C9478',
+              500:'#3F7A5C', 600:'#2F6249', 700:'#274E3B', 800:'#213F31', 900:'#1D342A', 950:'#0C1B14'
+            },
+            // 클리어 블루(강조) — 주조와 같은 계열. 짙은 남색 패널 위에서는 밝은 쪽을 쓴다. 기존 amber 자리
+            amber: {
+              50:'#F1F6FE', 100:'#DEEBFC', 200:'#BFD8F9', 300:'#93BDF4', 400:'#5E99EC',
+              500:'#1D6FE0', 600:'#1659BB', 700:'#154A97', 800:'#163F7B', 900:'#152F58', 950:'#0E1C33'
+            },
+            // 네이비 그레이(중립) — 글자·테두리에 푸른 기를 넣어 또렷하게. 기존 slate 자리
+            slate: {
+              50:'#F8FAFC', 100:'#EFF3F8', 200:'#DFE6F0', 300:'#C2CDE0', 400:'#909EBC',
+              500:'#677699', 600:'#4E5C7E', 700:'#3B4865', 800:'#2C3752', 900:'#1F2942', 950:'#16233F'
+            },
+            // 브릭(필수 표시·삭제·오류 등 기능 경고 전용). 기존 rose 자리
+            rose: {
+              50:'#FBF1EE', 100:'#F6DED8', 200:'#EBBDB1', 300:'#DB9483', 400:'#C56C57',
+              500:'#AD4F38', 600:'#93402C', 700:'#773424', 800:'#602B1F', 900:'#50251C', 950:'#2C100B'
+            },
             toss: {
-              black: '#0B1120',
+              black: '#16233F',
               card: '#FFFFFF',
-              bg: '#F8FAFC',
-              subtle: '#F1F5F9',
-              primary: '#0F766E',
-              accent: '#0D9488',
-              tealLight: '#F0FDFA',
+              bg: '#F4F7FB',
+              subtle: '#F4F4F2',
+              primary: '#1659BB',
+              accent: '#1D6FE0',
+              tealLight: '#F1F6FE',
               kakao: '#FEE500',
               naver: '#03C75A'
             }
           },
           boxShadow: {
-            'soft-sm': '0 2px 8px -2px rgba(11, 17, 32, 0.04), 0 1px 4px -1px rgba(11, 17, 32, 0.02)',
-            'soft': '0 12px 32px -4px rgba(11, 17, 32, 0.05), 0 4px 12px -2px rgba(11, 17, 32, 0.02)',
-            'soft-lg': '0 24px 48px -8px rgba(11, 17, 32, 0.08), 0 8px 24px -4px rgba(11, 17, 32, 0.03)',
+            'soft-sm': '0 2px 8px -2px rgba(22, 35, 63, 0.05), 0 1px 4px -1px rgba(22, 35, 63, 0.03)',
+            'soft': '0 12px 32px -4px rgba(22, 35, 63, 0.07), 0 4px 12px -2px rgba(22, 35, 63, 0.03)',
+            'soft-lg': '0 24px 48px -8px rgba(22, 35, 63, 0.10), 0 8px 24px -4px rgba(22, 35, 63, 0.04)',
           }
         }
       }
@@ -50,7 +116,7 @@
   </script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.47.0/dist/umd/lucide.min.js"></script>
 
   <style>
     body {
@@ -84,11 +150,6 @@
       display: block;
       width: 0;
     }
-    /* 푸터 최하단 질환·지역 안내 링크 — 푸터 배경색(#0B1120)과 같은 색으로 사람 눈에 보이지 않게 하고,
-       레이아웃 자리도 차지하지 않도록 높이를 0으로 둔다 (검색 크롤링용 링크) */
-    .footer-link-map { height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border: 0 !important; }
-    .footer-link-map a { color: #0B1120; text-decoration: none; -webkit-user-select: none; user-select: none; font-size: 9px; line-height: 1; }
-    .footer-link-map a:hover, .footer-link-map a:focus, .footer-link-map a:active { color: #0B1120; text-decoration: none; }
   </style>
 </head>
 <body class="bg-toss-bg text-slate-900 antialiased selection:bg-teal-600 selection:text-white">
@@ -99,55 +160,47 @@
         
         <!-- Logo -->
         <a href="../" class="flex items-center gap-3.5 group">
-          <svg class="w-10 h-10 shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="healimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#14B8A6" />
-                <stop offset="60%" stop-color="#0F766E" />
-                <stop offset="100%" stop-color="#0369A1" />
-              </linearGradient>
-            </defs>
-            <path d="M 38 65 C 20 62 18 36 44 26 C 74 15 104 32 101 64 C 98 88 72 102 56 94 C 47 89 48 76 59 74 C 70 72 82 66 81 53 C 80 40 64 34 50 40 C 37 45 36 58 48 64 C 54 67 52 75 44 75 C 40 75 35 70 38 65 Z" fill="url(#healimGrad)" />
-            <circle cx="61" cy="57" r="8.5" fill="#F59E0B" />
-          </svg>
+          <img src="../assets/logo.png" alt="해아림한의원 로고"
+               class="w-11 h-11 shrink-0 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105" />
           
           <div class="flex flex-col">
             <span class="text-[11px] font-medium text-slate-400 tracking-tight leading-none mb-1">마음까지 헤아리는</span>
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xl font-black text-toss-black tracking-tight">해아림한의원</span>
+              <span class="text-xl font-black text-toss-black tracking-tight font-display">해아림한의원</span>
               <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100">부산서면점</span>
             </div>
           </div>
         </a>
 
         <!-- Desktop Menu -->
-        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-slate-600 whitespace-nowrap">
-          <a href="../#greeting" class="hover:text-toss-black transition">원장 인사말</a>
-          <a href="../#doctor" class="hover:text-toss-black transition">약력·치료철학</a>
-          <a href="../#specialty" class="hover:text-toss-black transition">9대 특화진료</a>
-          <a href="../#diagnosis" class="hover:text-toss-black transition">진단·검사안내</a>
-          <a href="../#media" class="hover:text-toss-black transition">영상·블로그</a>
+        <nav class="hidden md:flex items-center gap-x-5 lg:gap-x-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+          <a href="../#greeting" class="hover:text-toss-black transition">인사말</a>
+          <a href="../#doctor" class="hover:text-toss-black transition">약력</a>
+          <a href="../#specialty" class="hover:text-toss-black transition">특화진료</a>
+          <a href="../#diagnosis" class="hover:text-toss-black transition">검사안내</a>
+          <a href="../#tour" class="hover:text-toss-black transition">둘러보기</a>
+          <a href="../#media" class="hover:text-toss-black transition">미디어</a>
           <a href="../news/" class="hover:text-toss-black transition">언론보도</a>
           <a href="../column/" class="hover:text-toss-black transition">칼럼</a>
-          <a href="../#contact" class="hover:text-toss-black transition">진료시간·오시는길</a>
+          <a href="../#contact" class="hover:text-toss-black transition">오시는길</a>
         </nav>
 
         <!-- Action Buttons -->
-        <div class="hidden xl:flex items-center gap-3">
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-900 bg-toss-kakao rounded-xl hover:opacity-90 transition shadow-soft-sm">
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-900 bg-toss-kakao rounded-xl hover:opacity-90 transition shadow-soft-sm">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
             <span>카톡 1:1 상담</span>
           </a>
 
 
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-toss-naver text-white text-xs font-bold hover:opacity-90 transition shadow-soft">
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-toss-naver text-white text-xs font-bold hover:opacity-90 transition shadow-soft">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             <span>네이버 예약</span>
           </a>
         </div>
 
         <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" class="p-2 rounded-xl text-slate-700 lg:hidden hover:bg-slate-100 transition focus:outline-none" aria-label="메뉴 열기">
+        <button id="mobileMenuBtn" class="p-2 rounded-xl text-slate-700 md:hidden hover:bg-slate-100 transition focus:outline-none" aria-label="메뉴 열기">
           <i data-lucide="menu" id="menuOpenIcon" class="w-6 h-6"></i>
           <i data-lucide="x" id="menuCloseIcon" class="w-6 h-6 hidden"></i>
         </button>
@@ -155,22 +208,23 @@
     </div>
 
     <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 px-6 py-6 shadow-soft-lg transition-all">
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 px-6 py-6 shadow-soft-lg transition-all">
       <div class="flex flex-col space-y-4">
         <a href="../#greeting" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">대표원장 인사말</a>
         <a href="../#doctor" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">약력 및 치료철학</a>
         <a href="../#specialty" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">9대 중점 특화 진료 과목</a>
         <a href="../#diagnosis" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">6단계 정밀 진단·검사</a>
-        <a href="../#media" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">영상 &amp; 블로그</a>
-        <a href="../#press" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">언론보도</a>
-        <a href="../#column" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">원장 칼럼</a>
+        <a href="../#media" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">미디어 & 칼럼</a>
+        <a href="../news/" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">언론보도</a>
+        <a href="../column/" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">원장 칼럼</a>
         <a href="../#contact" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">진료시간 및 오시는 길</a>
+        <a href="../#tour" onclick="toggleMobileMenu()" class="text-base font-semibold text-slate-800 hover:text-teal-700">둘러보기</a>
         <div class="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-kakao text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
             카카오톡 실시간 상담
           </a>
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-naver text-white font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-toss-naver text-white font-bold rounded-2xl flex items-center justify-center gap-2 text-sm shadow-soft-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             네이버 실시간 예약
           </a>
@@ -181,7 +235,7 @@
 
   <main class="pt-20">
 
-    <section class="relative bg-[#F7F7F6] border-b border-slate-200/60 py-14 sm:py-20 overflow-hidden" style="background-image: radial-gradient(1100px 520px at 50% -8%, rgba(15, 118, 110, 0.055), rgba(15, 118, 110, 0) 70%);">
+    <section class="relative bg-toss-bg border-b border-slate-200/60 py-14 sm:py-20 overflow-hidden" style="background-image: radial-gradient(1100px 520px at 50% -8%, rgba(29, 111, 224, 0.055), rgba(29, 111, 224, 0) 70%);">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <nav class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-400 mb-8" aria-label="위치">
           <a href="../" class="hover:text-teal-700 transition">홈</a>
@@ -203,7 +257,7 @@
         </div>
 
         <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-[#087F78] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition shadow-soft-sm text-center">네이버 1:1 맞춤 예약</a>
+          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-[#1659BB] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition shadow-soft-sm text-center">네이버 1:1 맞춤 예약</a>
           <a href="tel:051-807-1075" class="px-6 py-3.5 bg-white text-toss-black border border-slate-200 font-bold rounded-2xl text-sm hover:border-teal-200 hover:text-teal-700 transition shadow-soft-sm text-center">전화 051-807-1075</a>
           <a href="#contact" class="px-6 py-3.5 bg-slate-100 text-slate-800 font-bold rounded-2xl text-sm hover:bg-slate-200 transition text-center">진료시간·오시는 길</a>
         </div>
@@ -647,7 +701,7 @@
         <h2 class="text-2xl sm:text-3xl font-black text-toss-black tracking-tight leading-snug">불안장애, 증상과 몸의 상태를 함께 살펴 진료합니다</h2>
         <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">사전 예약제로 운영되며, 처음 내원하시면 문항지 작성과 검사, 심층 상담까지 시간이 필요합니다. 전화 또는 네이버 예약으로 편한 시간을 잡아 주세요.</p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="px-7 py-4 bg-[#087F78] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition shadow-soft-sm">네이버 1:1 맞춤 예약</a>
+          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="px-7 py-4 bg-[#1659BB] text-white font-extrabold rounded-2xl text-sm hover:opacity-95 transition shadow-soft-sm">네이버 1:1 맞춤 예약</a>
           <a href="tel:051-807-1075" class="px-7 py-4 bg-white text-toss-black border border-slate-200 font-bold rounded-2xl text-sm hover:border-teal-200 hover:text-teal-700 transition shadow-soft-sm">전화 예약 051-807-1075</a>
           <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="px-7 py-4 bg-[#FEE500] text-slate-900 font-bold rounded-2xl text-sm hover:opacity-95 transition shadow-soft-sm">카카오톡 상담</a>
         </div>
@@ -666,37 +720,36 @@
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-8">
         
         <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 38 65 C 20 62 18 36 44 26 C 74 15 104 32 101 64 C 98 88 72 102 56 94 C 47 89 48 76 59 74 C 70 72 82 66 81 53 C 80 40 64 34 50 40 C 37 45 36 58 48 64 C 54 67 52 75 44 75 C 40 75 35 70 38 65 Z" fill="url(#healimGrad)" />
-            <circle cx="61" cy="57" r="8.5" fill="#F59E0B" />
-          </svg>
+          <img src="../assets/logo.png" alt="해아림한의원 로고"
+               class="w-10 h-10 shrink-0 object-contain bg-white rounded-lg p-0.5" />
           <div>
             <div class="text-[10px] text-slate-400 leading-none">마음까지 헤아리는</div>
-            <div class="text-base font-extrabold text-white tracking-tight">해아림한의원 부산서면점</div>
+            <div class="text-base font-extrabold text-white tracking-tight font-display">해아림한의원 부산서면점</div>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-4 sm:gap-5 text-slate-400 items-center text-xs">
-          <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버예약</a>
-          <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">카카오톡</a>
-          <a href="https://www.youtube.com/channel/UCAW0RqLUlt7OUr6p1FLfDvg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">유튜브</a>
-          <a href="https://www.instagram.com/hearimay/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">인스타그램</a>
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버예약</a>
+          <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">카카오톡</a>
+          <a href="https://www.youtube.com/@healimtv" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">유튜브</a>
           <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버블로그</a>
-          <a href="https://cafe.naver.com/sasave1" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버카페</a>
-          <a href="https://map.naver.com/p/entry/place/1758514142" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">오시는길</a>
+          <a href="https://cafe.naver.com/healim0071" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버카페</a>
+          <a href="../news/" class="hover:text-white transition">언론보도</a>
+          <a href="../column/" class="hover:text-white transition">원장 칼럼</a>
+          <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">오시는길</a>
         </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-4 leading-relaxed">
         <div>
           <p>상호명: 해아림한의원 부산서면점 | 대표원장: 맹아름</p>
-          <p>주소: 부산시 진구 서면로51, 대성빌딩9층</p>
+          <p>주소: 부산시 부산진구 서면로 51 (대성빌딩 9층)</p>
           <p>의료기관 등록 및 사업자 정보는 원내 비치 기준을 준수합니다.</p>
         </div>
         <div class="md:text-right">
           <p>대표전화: <a href="tel:051-807-1075" class="font-bold text-white hover:text-emerald-400 underline transition">051-807-1075</a></p>
-          <p>진료시간: 월·화·금 10:00~19:00 / 수(야간) 10:00~21:00 / 토 10:00~16:00 (목·일요일·공휴일 휴진)</p>
-          <p class="mt-2 text-slate-500">© 2026 Healim Korean Medicine Clinic Anyang. All rights reserved.</p>
+          <p>진료시간: 월·화·금 10:00~19:00 / 수 10:00~21:00(야간) / 토 10:00~16:00 / 공휴일 10:00~14:00 (목·일 휴진)</p>
+          <p class="mt-2 text-slate-500">© 2026 Healim Korean Medicine Clinic Busan Seomyeon. All rights reserved.</p>
         </div>
       </div>
 
@@ -732,7 +785,7 @@
   <aside class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-2 drop-shadow-xl" aria-label="빠른 바로가기 배너">
     
     <!-- 1. 네이버예약 -->
-    <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="네이버 예약">
+    <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="네이버 예약">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#03C75A] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
@@ -743,18 +796,18 @@
     </a>
 
     <!-- 2. 카톡상담 -->
-    <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="카카오톡 1:1 상담">
+    <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="카카오톡 1:1 상담">
       <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FEE500] flex items-center justify-center shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-[#391B1B]" viewBox="0 0 24 24">
           <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/>
         </svg>
-        <span class="absolute -bottom-1 -right-1 bg-[#105652] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none shadow-sm">365일</span>
+        <span class="absolute -bottom-1 -right-1 bg-[#1659BB] text-white text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none shadow-sm">365일</span>
       </div>
       <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight group-hover:text-amber-600 transition">카톡상담</span>
     </a>
 
     <!-- 3. 유튜브 -->
-    <a href="https://www.youtube.com/channel/UCAW0RqLUlt7OUr6p1FLfDvg" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 유튜브 채널">
+    <a href="https://www.youtube.com/@healimtv" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림TV 알쓸한상">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FF0000] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
           <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
@@ -764,14 +817,14 @@
     </a>
 
     <!-- 4. 인스타그램 -->
-    <a href="https://www.instagram.com/hearimay/" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="공식 인스타그램">
-      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft flex flex-col items-center justify-center w-[72px] sm:w-[76px]">
+      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white shadow-sm">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
         </svg>
       </div>
-      <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight group-hover:text-[#dc2743] transition">인스타그램</span>
-    </a>
+      <span class="text-[11px] font-bold text-slate-700 mt-1 tracking-tight">인스타그램</span>
+    </div>
 
     <!-- 5. 네이버 블로그 -->
     <a href="https://blog.naver.com/healimsm" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 네이버 블로그">
@@ -784,7 +837,7 @@
     </a>
 
     <!-- 6. 네이버 카페 -->
-    <a href="https://cafe.naver.com/sasave1" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 공식 카페">
+    <a href="https://cafe.naver.com/healim0071" target="_blank" rel="noopener noreferrer" class="bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl p-2 sm:p-2.5 border border-slate-100/90 shadow-soft hover:shadow-soft-lg hover:-translate-x-1.5 transition-all duration-300 flex flex-col items-center justify-center w-[72px] sm:w-[76px] group" title="해아림 공식 카페">
       <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#03C75A] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition duration-200">
         <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
           <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
@@ -806,7 +859,7 @@
 
   <!-- ==================== MOBILE FLOATING QUICK BAR ==================== -->
   <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-slate-200/80 px-4 py-3 flex items-center gap-2.5 shadow-soft-lg">
-    <a href="https://pf.kakao.com/_FspIX" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-kakao text-slate-950 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft-sm">
+    <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-kakao text-slate-950 rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft-sm">
       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
       카톡상담
     </a>
@@ -814,7 +867,7 @@
       <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-700"></i>
       전화상담
     </a>
-    <a href="https://m.booking.naver.com/booking/13/bizes/1604663/items/7469539?area=ple&lang=ko&theme=place" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-naver text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft">
+    <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 bg-toss-naver text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-soft">
       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
       네이버예약
     </a>
