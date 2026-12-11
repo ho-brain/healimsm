@@ -141,24 +141,34 @@
   /* -------------------------------------------------------------- columns */
   function columnCardHtml(item) {
     var meta = [formatDate(item.date), item.category || ''].filter(Boolean).join(' · ');
+    var url = item.url || BLOG_URL;
+    var external = /^https?:\/\//i.test(url);
+    var linkAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    var thumb = item.image
+      ? '<div class="aspect-[16/10] overflow-hidden bg-slate-100">' +
+          '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" ' +
+               'class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">' +
+        '</div>'
+      : '';
     var summary = item.summary
       ? '<p class="text-slate-500 text-[13px] sm:text-sm leading-relaxed line-clamp-3 mb-6">' + esc(item.summary) + '</p>'
       : '';
 
     return '' +
-      '<a href="' + esc(item.url || BLOG_URL) + '" target="_blank" rel="noopener noreferrer" ' +
-      'class="group bg-white rounded-3xl p-7 sm:p-8 border border-slate-100 shadow-soft hover:shadow-soft-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">' +
-        '<div>' +
+      '<a href="' + esc(url) + '"' + linkAttrs + ' ' +
+      'class="group bg-white rounded-3xl border border-slate-100 shadow-soft hover:shadow-soft-lg hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col">' +
+        thumb +
+        '<div class="p-6 sm:p-7 flex flex-col flex-1">' +
           '<div class="flex items-center justify-between text-[11px] text-slate-400 mb-4">' +
             '<span class="font-bold text-teal-700 tracking-tight">맹아름 원장 칼럼</span>' +
             '<span>' + esc(meta) + '</span>' +
           '</div>' +
           '<h3 class="font-bold text-toss-black text-base sm:text-lg leading-snug group-hover:text-teal-700 transition mb-3 line-clamp-2">' + esc(item.title) + '</h3>' +
           summary +
-        '</div>' +
-        '<div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">' +
-          '<span>칼럼 읽기</span>' +
-          '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+          '<div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">' +
+            '<span>칼럼 읽기</span>' +
+            '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' +
+          '</div>' +
         '</div>' +
       '</a>';
   }
