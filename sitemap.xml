@@ -19,6 +19,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://healimsm.com/column/philosophy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://healimsm.com/column/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
