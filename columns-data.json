@@ -5,22 +5,6 @@
     "date": "2026-12-12",
     "category": "자율신경실조증",
     "summary": "검사 결과는 정상인데 두근거림과 어지럼증, 소화불량이 계속됩니다. 장기 모양이 아니라 몸이 자극을 받아들이고 가라앉히는 여백, 자율신경의 완충 공간이 좁아진 상태일 수 있습니다.",
-    "image": "/assets/column/autonomic-dysfunction-01.jpg"
-  },
-  {
-    "title": "좋아하는 건 오래 보는데 책상에만 앉으면 5분을 못 넘긴다면?",
-    "url": "/column/adhd/",
-    "date": "2026-12-12",
-    "category": "ADHD",
-    "summary": "좋아하는 블록과 영상은 몇 시간씩 보는데 숙제만 앞에 두면 5분을 못 앉습니다. ADHD는 집중력이 없는 게 아니라 한자리에 차분히 머무는 힘이 쉽게 흔들리는 상태에 가깝습니다.",
-    "image": "/assets/column/adhd-01.jpg"
-  },
-  {
-    "title": "몸은 녹초인데 눈만 감으면 정신이 말똥한 이유",
-    "url": "/column/insomnia/",
-    "date": "2026-12-12",
-    "category": "불면증",
-    "summary": "낮에는 정말 피곤한데 막상 누우면 정신이 말똥하고, 겨우 잠들어도 새벽에 깹니다. 잠이 안 오는 밤 자체보다 잠든 뒤에도 내려가지 않는 몸의 긴장도가 문제일 수 있습니다.",
-    "image": "/assets/column/insomnia-01.jpg"
+    "image": "/assets/column/autonomic-real-01.jpg"
   }
 ]
