@@ -1,8 +1,8 @@
 /*!
  * 해아림한의원 부산서면점 — 언론보도 · 원장 칼럼 목록 렌더링
  *
- * 언론보도: /api/news (Cloudflare Pages Function, 1시간 엣지 캐시)를 먼저 시도하고,
- *            없으면(정적 ZIP 업로드 등) /news-data.json 으로 넘어갑니다.
+ * 언론보도: 원문으로 확인해 정리한 /news-data.json 을 읽습니다.
+ *            (맹아름 대표원장 본인 기사·칼럼만 담겨 있어 /api/news 자동 수집 결과를 쓰지 않습니다.)
  * 원장 칼럼: /columns-data.json (검수·승인된 칼럼만 사람이 추가) 을 읽습니다.
  */
 (function () {
@@ -93,6 +93,11 @@
       updatedEl.textContent = label || '';
       updatedEl.classList.toggle('hidden', !label);
     }
+
+    var countEl = document.getElementById(
+      container.id === 'homeNewsList' ? 'homeNewsCount' : 'newsCount'
+    );
+    if (countEl) countEl.textContent = '총 ' + data.items.length + '건';
   }
 
   function renderNewsError(container) {
@@ -112,7 +117,7 @@
     if (!containers.length) return;
 
     var payload = null;
-    var tried = [NEWS_API, NEWS_FALLBACK];
+    var tried = [NEWS_FALLBACK];
 
     for (var i = 0; i < tried.length; i++) {
       try {
