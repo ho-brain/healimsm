@@ -440,11 +440,6 @@
             <span>카톡 1:1 상담</span>
           </a>
 
-          <button onclick="requestAdminAuth()" aria-label="원내 예약 관리" class="relative flex items-center justify-center w-9 h-9 text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition" title="관리자 전용 예약 확인 (단축키: Ctrl+Shift+A)">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span id="adminHeaderBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] px-1 text-[10px] leading-4 text-center bg-rose-500 text-white rounded-full">0</span>
-          </button>
-
           <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-toss-naver text-white text-xs font-bold hover:opacity-90 transition shadow-soft">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             <span>네이버 예약</span>
@@ -480,10 +475,6 @@
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
             네이버 실시간 예약
           </a>
-          <button onclick="requestAdminAuth(); toggleMobileMenu();" class="w-full py-2.5 bg-slate-100 text-slate-600 font-semibold rounded-2xl flex items-center justify-center gap-2 text-xs">
-            <i data-lucide="lock" class="w-4 h-4 text-slate-500"></i>
-            원내 관리자 로그인 (예약 확인)
-          </button>
         </div>
       </div>
     </div>
@@ -1468,59 +1459,44 @@
             </div>
           </div>
 
-          <!-- Quick Consultation Form -->
+          <!-- Quick Consultation & Booking (실제 예약·상담 채널로 바로 연결) -->
           <div class="lg:col-span-7 bg-white border border-slate-100 rounded-3xl p-8 sm:p-10 shadow-soft">
-            <div class="mb-6 flex items-start justify-between">
+            <div class="mb-6 flex items-start justify-between gap-4">
               <div>
-                <h3 class="text-2xl font-black text-toss-black">간편 진료 상담 & 예약</h3>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">문의를 남겨주시면 원내 전담 상담실에서 확인 후 신속하게 연락드립니다.</p>
+                <h3 class="text-2xl font-black text-toss-black">바로 예약 · 상담하기</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">원내 전담 상담실로 바로 연결됩니다. 누락 없이 빠르게 안내해 드릴게요.</p>
               </div>
-              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full shrink-0">실시간 접수</span>
+              <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full shrink-0">실시간 연결</span>
             </div>
 
-            <form id="consultForm" onsubmit="handleConsultSubmit(event)" class="space-y-4">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5">성함 <span class="text-rose-500">*</span></label>
-                  <input type="text" id="consultName" required placeholder="홍길동" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg text-sm">
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5">연락처 <span class="text-rose-500">*</span></label>
-                  <input type="tel" id="consultPhone" required placeholder="010-1234-5678" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg text-sm">
-                </div>
-              </div>
+            <div id="consultForm" class="space-y-3">
+              <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-naver text-white font-extrabold text-sm sm:text-base shadow-soft hover:opacity-95 transition">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+                  <span>네이버 예약하기</span>
+                </span>
+                <span class="text-[11px] font-bold text-white/80">바로 이동 →</span>
+              </a>
+              <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-kakao text-slate-950 font-extrabold text-sm sm:text-base shadow-soft hover:opacity-95 transition">
+                <span class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
+                  <span>카카오톡 1:1 상담</span>
+                </span>
+                <span class="text-[11px] font-bold text-slate-700/70">바로 이동 →</span>
+              </a>
+              <a href="tel:051-807-1075" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-black text-white font-extrabold text-sm sm:text-base shadow-soft hover:bg-slate-800 transition">
+                <span class="flex items-center gap-2.5">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                  <span>전화 상담 051-807-1075</span>
+                </span>
+                <span class="text-[11px] font-bold text-white/70">바로 걸기 →</span>
+              </a>
+            </div>
 
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">상담 희망 진료 과목 <span class="text-rose-500">*</span></label>
-                <select id="consultClinic" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg text-sm text-slate-800">
-                  <option value="">선택해 주세요</option>
-                  <option value="불안장애/범불안장애">불안장애 / 범불안장애</option>
-                  <option value="틱장애/뚜렛증후군">소아·성인 틱장애 / 뚜렛증후군</option>
-                  <option value="ADHD(주의력결핍)">ADHD / 조용한 ADHD</option>
-                  <option value="자율신경실조증/어지럼">자율신경실조증 / 기립성 어지럼</option>
-                  <option value="만성불면증/수면장애">만성 불면증 / 수면장애</option>
-                  <option value="다한증(손·발·겨드랑이)">다한증 (손·발·겨드랑이)</option>
-                  <option value="공황장애/과호흡">공황장애 / 광장공포증</option>
-                  <option value="미주신경성실신">미주신경성 실신 / 식은땀·어지럼</option>
-                  <option value="신경성소화장애/담적병">신경성 소화장애 / 담적병</option>
-                  <option value="기타 뇌신경계 질환">기타 뇌신경계 질환</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">상담 내용 (증상, 희망 방문일 등)</label>
-                <textarea id="consultMessage" rows="3" placeholder="불편하신 증상이나 원하시는 예약 날짜/시간대를 적어주세요." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg text-sm"></textarea>
-              </div>
-
-              <div class="flex items-center gap-2 pt-1">
-                <input type="checkbox" id="privacyCheck" required class="rounded text-teal-600 focus:ring-teal-600 h-4 w-4">
-                <label for="privacyCheck" class="text-xs text-slate-500">개인정보 수집 및 상담 안내 목적 이용에 동의합니다.</label>
-              </div>
-
-              <button type="submit" class="w-full py-4 bg-toss-black hover:bg-slate-800 text-white font-extrabold rounded-2xl text-sm transition-all duration-300 hover:scale-[1.01] shadow-soft">
-                상담 및 진료 예약 접수하기
-              </button>
-            </form>
+            <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+              · 네이버 예약과 카카오톡 1:1 상담은 해당 서비스로 연결됩니다.<br />
+              · 진료 시간: 월·화·금 10:00~19:00 / 수 10:00~21:00 / 토 10:00~16:00 (목·일 휴진)
+            </p>
           </div>
 
         </div>
@@ -1598,10 +1574,6 @@
         </div>
 
         <div class="flex flex-wrap gap-4 sm:gap-5 text-slate-400 items-center text-xs">
-          <button onclick="requestAdminAuth()" class="text-emerald-400 font-bold hover:underline flex items-center gap-1">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-            원내 예약관리
-          </button>
           <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">네이버예약</a>
           <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">카카오톡</a>
           <a href="https://www.youtube.com/@healimtv" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">유튜브</a>
@@ -1946,42 +1918,33 @@
       <div class="mb-6">
         <span class="text-xs font-bold text-teal-700 uppercase tracking-tight">Quick Reservation</span>
         <h3 class="text-2xl font-black text-toss-black mt-1">해아림한의원 부산서면점 예약</h3>
-        <p class="text-xs text-slate-500 mt-1">희망하시는 일정을 남겨주시면 확인 후 신속히 연락드립니다.</p>
+        <p class="text-xs text-slate-500 mt-1">아래 버튼에서 원하는 방법으로 바로 예약하거나 상담하실 수 있습니다.</p>
       </div>
 
-      <form id="modalBookingForm" onsubmit="handleBookingModalSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">성함</label>
-          <input type="text" id="modalName" required placeholder="홍길동" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">연락처</label>
-          <input type="tel" id="modalPhone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">희망 진료일</label>
-            <input type="date" id="modalDate" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">희망 시간대</label>
-            <select id="modalTime" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg">
-              <option value="오전 (10:00 - 13:00)">오전 (10:00 - 13:00)</option>
-              <option value="오후 (14:00 - 19:00)">오후 (14:00 - 19:00)</option>
-              <option value="수요일 야간 (19:00 - 21:00)">수요일 야간 (19:00 - 21:00)</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">주요 고민 증상</label>
-          <input type="text" id="modalClinic" placeholder="예: 불안장애, 틱장애, ADHD, 불면, 자율신경 등" class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 bg-toss-bg">
-        </div>
-        <div class="pt-2">
-          <button type="submit" class="w-full py-4 bg-toss-black text-white font-bold rounded-2xl text-sm hover:bg-slate-800 transition">
-            예약 신청 완료
-          </button>
-        </div>
-      </form>
+      <div id="modalBookingForm" class="space-y-3">
+        <a href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-naver text-white font-extrabold text-sm shadow-soft hover:opacity-95 transition">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+            <span>네이버 예약하기</span>
+          </span>
+          <span class="text-[11px] font-bold text-white/80">바로 이동 →</span>
+        </a>
+        <a href="https://pf.kakao.com/_pTKxan" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-kakao text-slate-950 font-extrabold text-sm shadow-soft hover:opacity-95 transition">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.828 1.83 5.304 4.605 6.696-.201.761-.737 2.766-.845 3.197-.133.535.195.527.41.385.17-.112 2.686-1.83 3.766-2.573.673.098 1.365.15 2.064.15 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
+            <span>카카오톡 1:1 상담</span>
+          </span>
+          <span class="text-[11px] font-bold text-slate-700/70">바로 이동 →</span>
+        </a>
+        <a href="tel:051-807-1075" class="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-toss-black text-white font-extrabold text-sm shadow-soft hover:bg-slate-800 transition">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            <span>전화 상담 051-807-1075</span>
+          </span>
+          <span class="text-[11px] font-bold text-white/70">바로 걸기 →</span>
+        </a>
+        <p class="text-[11px] text-slate-400 pt-1 leading-relaxed">· 원내 전담 상담실로 바로 연결됩니다. 누락 없이 빠르게 안내해 드릴게요.</p>
+      </div>
     </div>
   </div>
 
@@ -2393,6 +2356,7 @@
       const list = getStoredReservations();
       const pendingCount = list.filter(r => r.status === '접수대기').length;
       const badge = document.getElementById('adminHeaderBadge');
+      if (!badge) return;
       if (pendingCount > 0) {
         badge.textContent = pendingCount;
         badge.classList.remove('hidden');
@@ -2401,45 +2365,7 @@
       }
     }
 
-    function handleConsultSubmit(e) {
-      e.preventDefault();
-      const newRecord = {
-        id: Date.now(),
-        dateStr: new Date().toLocaleString('ko-KR'),
-        name: document.getElementById('consultName').value,
-        phone: document.getElementById('consultPhone').value,
-        clinic: document.getElementById('consultClinic').value,
-        details: document.getElementById('consultMessage').value || '기본 상담 요청',
-        schedule: '상담 후 일정 조율',
-        status: '접수대기'
-      };
-
-      saveReservation(newRecord);
-      alert('해아림한의원 부산서면점 간편 상담 신청이 완료되었습니다.\n원내 전담 상담실에 정상 접수되었습니다.');
-      e.target.reset();
-    }
-
-    function handleBookingModalSubmit(e) {
-      e.preventDefault();
-      const targetDate = document.getElementById('modalDate').value;
-      const targetTime = document.getElementById('modalTime').value;
-
-      const newRecord = {
-        id: Date.now(),
-        dateStr: new Date().toLocaleString('ko-KR'),
-        name: document.getElementById('modalName').value,
-        phone: document.getElementById('modalPhone').value,
-        clinic: document.getElementById('modalClinic').value || '자율신경/심리/소아청소년 진료',
-        details: '온라인 빠른 예약 접수',
-        schedule: `${targetDate} (${targetTime})`,
-        status: '접수대기'
-      };
-
-      saveReservation(newRecord);
-      alert('해아림한의원 부산서면점 진료 예약 신청이 완료되었습니다.\n원내 시스템에 정상 접수되었습니다.');
-      closeBookingModal();
-      e.target.reset();
-    }
+    // 예약·상담 신청은 홈페이지 입력 폼 없이 네이버 예약 · 카카오톡 1:1 상담 · 전화 상담으로 바로 연결합니다.
 
     // 9. 관리자 보안 인증 & 대시보드
     const adminAuthModal = document.getElementById('adminAuthModal');
@@ -2471,13 +2397,6 @@
         document.getElementById('adminPasswordInput').select();
       }
     }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-        e.preventDefault();
-        requestAdminAuth();
-      }
-    });
 
     function openAdminModalDirect() {
       renderAdminTable();
