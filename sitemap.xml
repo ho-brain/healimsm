@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://healimsm.com/column/autonomic-dysfunction/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -26,13 +26,19 @@
   </url>
   <url>
     <loc>https://healimsm.com/column/adhd/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://healimsm.com/column/insomnia/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://healimsm.com/column/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
