@@ -149,10 +149,11 @@
     var url = item.url || BLOG_URL;
     var external = /^https?:\/\//i.test(url);
     var linkAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    var thumbBg = item.thumbBg || '#F5F4F0';
     var thumb = item.image
-      ? '<div class="aspect-[16/10] overflow-hidden bg-slate-100">' +
+      ? '<div class="aspect-square overflow-hidden" style="background:' + esc(thumbBg) + '">' +
           '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" ' +
-               'class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">' +
+               'class="w-full h-full object-contain">' +
         '</div>'
       : '';
     var summary = item.summary
