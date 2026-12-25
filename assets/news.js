@@ -185,7 +185,7 @@
           '<svg class="w-6 h-6 text-teal-700" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
         '</div>' +
         '<h3 class="text-xl sm:text-2xl font-black text-toss-black tracking-tight mb-3">원장 칼럼을 준비하고 있습니다</h3>' +
-        '<p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">맹아름 대표원장이 직접 집필·검수한 칼럼이 순차적으로 올라갑니다.</p>' +
+        '<p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">맹아름 대표원장이 직접 쓴 칼럼이 순차적으로 올라갑니다.</p>' +
         '<a href="' + BLOG_URL + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-7 px-5 py-3 rounded-2xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition shadow-soft-sm">' +
           '<span>네이버 블로그에서 먼저 보기</span>' +
           '<svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>' +
