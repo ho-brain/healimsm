@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>페이지를 찾을 수 없습니다 | 해아림한의원 부산서면점</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      background: #FAF7F2;
+      color: #16233F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .wrap { width: 100%; max-width: 560px; text-align: center; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; background: #FFFFFF; border-radius: 14px; padding: 6px; box-shadow: 0 6px 20px rgba(22, 35, 63, 0.08); }
+    .brand span { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: #16233F; }
+    .card {
+      background: #16233F;
+      border-radius: 28px;
+      padding: 48px 32px 36px;
+      box-shadow: 0 24px 60px rgba(22, 35, 63, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -90px; right: -70px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 217, 107, 0.25);
+      pointer-events: none;
+    }
+    .code {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #F5D96B;
+      background: rgba(245, 217, 107, 0.12);
+      border: 1px solid rgba(245, 217, 107, 0.3);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #FAF7F2;
+      margin-bottom: 14px;
+    }
+    .desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(250, 247, 242, 0.72);
+      margin-bottom: 32px;
+      word-break: keep-all;
+    }
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 14px 12px;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .links a:active { transform: scale(0.98); }
+    .links .primary { background: #FAF7F2; color: #16233F; }
+    .links .primary:hover { background: #FFFFFF; }
+    .links .ghost { background: rgba(250, 247, 242, 0.08); color: #FAF7F2; border: 1px solid rgba(250, 247, 242, 0.18); }
+    .links .ghost:hover { background: rgba(250, 247, 242, 0.14); }
+    .links .wide { grid-column: 1 / -1; }
+    .links .naver { background: #1D6FE0; color: #FFFFFF; }
+    .links .naver:hover { background: #1659BB; }
+    .foot { margin-top: 28px; font-size: 12px; line-height: 1.8; color: #677699; word-break: keep-all; }
+    .foot strong { color: #16233F; font-weight: 700; }
+    @media (max-width: 420px) {
+      .card { padding: 40px 22px 30px; border-radius: 24px; }
+      h1 { font-size: 22px; }
+      .links { grid-template-columns: 1fr; }
+      .links .wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" alt="해아림한의원">
+      <span>해아림한의원 부산서면점</span>
+    </a>
+
+    <div class="card">
+      <span class="code">404 · NOT FOUND</span>
+      <h1>요청하신 페이지를 찾을 수 없습니다.</h1>
+      <p class="desc">주소가 바뀌었거나 입력하신 주소가 정확하지 않을 수 있습니다.<br>아래에서 원하시는 페이지로 이동해 주세요.</p>
+
+      <nav class="links" aria-label="이동 링크">
+        <a class="primary" href="/">홈으로</a>
+        <a class="primary" href="/column/">원장 칼럼</a>
+        <a class="naver wide" href="https://map.naver.com/p/entry/place/1704708171" target="_blank" rel="noopener noreferrer">네이버 지도로 오시는 길</a>
+        <a class="ghost wide" href="tel:051-807-1075">전화 상담 · 051-807-1075</a>
+      </nav>
+    </div>
+
+    <p class="foot">
+      <strong>해아림한의원 부산서면점</strong><br>
+      부산광역시 부산진구 서면로 51 대성빌딩 9층 · 대표전화 051-807-1075
+    </p>
+  </main>
+</body>
+</html>
